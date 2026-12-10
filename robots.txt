@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sillkiin.github.io/radian-website/sitemap.xml

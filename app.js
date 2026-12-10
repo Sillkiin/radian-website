@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Radian v1.2 — Commercial Website Controller
+   Configure your direct Setup.exe download link & Telegram URL below
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  // === SITE CONFIGURATION (update downloadUrl when Setup.exe is hosted) ===
+  const SITE_CONFIG = {
+    downloadUrl: './downloads/Radian-Setup.exe', // or GitHub Releases URL e.g. https://github.com/.../Radian-Setup.exe
+    hasDirectFile: false, // set to true once Setup.exe is uploaded to downloadUrl for instant 1-click download on Desktop
+    telegramUrl: 'https://t.me/sillkiin'
+  };
+
+  const i18n = window.RADIAN_I18N;
+  const t = (key) => (i18n ? i18n.t(key) : key);
+
+  // --- Detect Mobile / Threads In-App Context ---
+  const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Threads|Instagram/i.test(navigator.userAgent);
+  const isMobileScreen = () => window.matchMedia('(max-width: 680px)').matches;
+  const isMobileContext = () => isMobileUA || isMobileScreen();
+
+  function syncDeviceCTA() {
+    const mobile = isMobileContext();
+    document.body.classList.toggle('is-mobile-device', mobile);
+
+    const heroSubnote = document.getElementById('hero-subnote');
+    if (heroSubnote) {
+      heroSubnote.textContent = t(mobile ? 'hero.subnoteMobile' : 'hero.subnoteDesktop');
+    }
+
+    const dlDesc = document.getElementById('dl-modal-desc');
+    if (dlDesc) {
+      dlDesc.textContent = t(mobile ? 'dlModal.descMobile' : 'dlModal.descDesktop');
+    }
+
+    // Highlight Telegram as primary luminous button on mobile, Download on desktop
+    const heroRow = document.getElementById('hero-cta-row');
+    if (heroRow) {
+      const dlBtn = heroRow.querySelector('[data-cta="download"]');
+      const tgBtn = heroRow.querySelector('[data-cta="telegram"]');
+      if (dlBtn && tgBtn) {
+        dlBtn.classList.toggle('btn-primary', !mobile);
+        dlBtn.classList.toggle('btn-secondary', mobile);
+        tgBtn.classList.toggle('btn-primary', mobile);
+        tgBtn.classList.toggle('btn-secondary', !mobile);
+      }
+    }
+  }
+
+  // --- Theme Switcher (Midnight Studio Dark default) ---
+  const btnTheme = document.getElementById('btn-theme');
+
+  function setTheme(theme) {
+    const valid = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', valid);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', valid === 'dark' ? '#141833' : '#eef2f8');
+    try { localStorage.setItem('radian_site_theme', valid); } catch (_) {}
+  }
+
+  btnTheme?.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    setTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  try {
+    const savedTheme = localStorage.getItem('radian_site_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
+  } catch (_) {}
+
+  // --- Language Switcher ---
+  const btnLang = document.getElementById('btn-lang');
+  btnLang?.addEventListener('click', () => {
+    if (!i18n) return;
+    const next = i18n.getLang() === 'ru' ? 'en' : 'ru';
+    i18n.applyLang(next, { persist: true, updateUrl: true });
+  });
+
+  // --- Interactive Screenshot Galleries ---
+  document.querySelectorAll('.seg-tabs[data-gallery]').forEach((group) => {
+    const key = group.dataset.gallery;
+    const buttons = Array.from(group.querySelectorAll('.seg-tab'));
+    const imgEl = document.getElementById(`img-${key}`);
+    const capEl = document.getElementById(`cap-${key}`);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        if (imgEl) {
+          imgEl.classList.add('is-switching');
+          const nextSrc = btn.dataset.img;
+          const nextCap = btn.dataset.cap || '';
+          setTimeout(() => {
+            imgEl.setAttribute('src', nextSrc);
+            if (capEl) capEl.textContent = nextCap;
+            requestAnimationFrame(() => imgEl.classList.remove('is-switching'));
+          }, 150);
+        }
+      });
+    });
+  });
+
+  // --- Interactive Flow Stepper (How It Works) ---
+  const flowButtons = Array.from(document.querySelectorAll('[data-step]'));
+  const flowDetailText = document.getElementById('flow-detail-text');
+  let activeFlowKey = 'query';
+
+  function selectFlowStep(key) {
+    activeFlowKey = key;
+    flowButtons.forEach((btn) => {
+      const match = btn.dataset.step === key;
+      if (btn.classList.contains('flow-step')) {
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-selected', String(match));
+      } else if (btn.classList.contains('status-card')) {
+        btn.classList.toggle('active-status', match);
+      }
+    });
+    const details = i18n ? i18n.getFlowDetails() : {};
+    if (flowDetailText && details[key]) {
+      flowDetailText.innerHTML = details[key];
+    }
+  }
+
+  flowButtons.forEach((btn) => {
+    btn.addEventListener('click', () => selectFlowStep(btn.dataset.step));
+  });
+
+  // --- Mobile Comparison Competitor Switcher ---
+  const cmpTable = document.getElementById('compare-table');
+  const cmpTabs = Array.from(document.querySelectorAll('#mobile-cmp-tabs .seg-tab'));
+  cmpTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      cmpTabs.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (cmpTable) cmpTable.setAttribute('data-mobile-col', btn.dataset.col);
+    });
+  });
+
+  // --- Lightbox Modal ---
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCap = document.getElementById('lightbox-cap');
+  const lightboxClose = document.getElementById('lightbox-close');
+  let lightboxSourceFrame = null;
+
+  function openLightbox(src, caption, sourceFrame = null) {
+    lightboxSourceFrame = sourceFrame;
+    lightboxImg.setAttribute('src', src);
+    lightboxCap.textContent = caption || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxSourceFrame = null;
+    document.body.style.overflow = '';
+  }
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.querySelectorAll('.shot-frame').forEach((frame) => {
+    frame.addEventListener('click', () => {
+      const img = frame.querySelector('img[src*="assets/screenshots/"]') || frame.querySelector('img');
+      const capEl = frame.querySelector('.shot-caption span');
+      if (img) openLightbox(img.getAttribute('src'), capEl ? capEl.textContent : img.alt, frame);
+    });
+  });
+
+  document.querySelectorAll('[data-zoom-for]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-zoom-for');
+      const frame = document.querySelector(`.shot-frame[data-lightbox-target="${target}"]`);
+      if (frame) frame.click();
+    });
+  });
+
+  // --- Download / Setup.exe Helper Modal ---
+  const dlModal = document.getElementById('download-modal');
+  const dlModalClose = document.getElementById('dl-modal-close');
+  const dlDirectLink = document.getElementById('dl-direct-link');
+  const btnCopyLink = document.getElementById('btn-copy-link');
+  const dlCopyStatus = document.getElementById('dl-copy-status');
+
+  if (dlDirectLink) {
+    dlDirectLink.setAttribute('href', SITE_CONFIG.hasDirectFile ? SITE_CONFIG.downloadUrl : SITE_CONFIG.telegramUrl);
+    if (!SITE_CONFIG.hasDirectFile) {
+      dlDirectLink.removeAttribute('download');
+      dlDirectLink.setAttribute('target', '_blank');
+      dlDirectLink.setAttribute('rel', 'noopener noreferrer');
+    }
+  }
+
+  function openDownloadModal() {
+    if (SITE_CONFIG.hasDirectFile && !isMobileContext()) {
+      window.location.href = SITE_CONFIG.downloadUrl;
+      return;
+    }
+    if (dlCopyStatus) dlCopyStatus.textContent = '';
+    dlModal.classList.add('open');
+    dlModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDownloadModal() {
+    dlModal.classList.remove('open');
+    dlModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.js-download-trigger').forEach((btn) => {
+    btn.addEventListener('click', openDownloadModal);
+  });
+
+  dlModalClose?.addEventListener('click', closeDownloadModal);
+  dlModal?.addEventListener('click', (e) => {
+    if (e.target === dlModal) closeDownloadModal();
+  });
+
+  btnCopyLink?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      if (dlCopyStatus) dlCopyStatus.textContent = t('dlModal.copied');
+    } catch (_) {
+      if (dlCopyStatus) dlCopyStatus.textContent = t('dlModal.copyFail');
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (lightbox?.classList.contains('open')) closeLightbox();
+      if (dlModal?.classList.contains('open')) closeDownloadModal();
+    }
+  });
+
+  // --- Sticky Mobile CTA Bar (appears after scrolling past Hero CTAs) ---
+  const stickyBar = document.getElementById('mobile-sticky-bar');
+  const heroSection = document.getElementById('hero');
+  if (stickyBar && heroSection && 'IntersectionObserver' in window) {
+    const heroObs = new IntersectionObserver(
+      (entries) => {
+        const passedHero = !entries[0].isIntersecting;
+        stickyBar.classList.toggle('visible', passedHero);
+        stickyBar.setAttribute('aria-hidden', String(!passedHero));
+      },
+      { threshold: 0.15 }
+    );
+    heroObs.observe(heroSection);
+  }
+
+  // --- Cursor-Reactive Spotlight Borders & Damped 3D Hero Tilt (Desktop Hover) ---
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (hasFinePointer && !prefersReducedMotion) {
+    document.querySelectorAll('.glass-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+
+    const heroShell = document.querySelector('.hero-window-shell');
+    const heroStage = document.querySelector('.hero-stage');
+    if (heroShell && heroStage) {
+      heroStage.addEventListener('pointermove', (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-ny * 3.2).toFixed(2);
+        const ry = (nx * 3.8).toFixed(2);
+        heroShell.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }, { passive: true });
+
+      heroStage.addEventListener('pointerleave', () => {
+        heroShell.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+  }
+
+  // --- GSAP 3 + ScrollTrigger Choreography (with safe IntersectionObserver fallback) ---
+  function animateKpiCounters() {
+    document.querySelectorAll('.kpi-num[data-count]').forEach((el) => {
+      if (el.dataset.counted === '1') return;
+      el.dataset.counted = '1';
+      const target = Number(el.dataset.count);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const lang = i18n ? i18n.getLang() : 'ru';
+      const localizedSuffix = suffix === ' мс' && lang === 'en' ? ' ms' : suffix;
+      if (prefersReducedMotion || !target) {
+        el.textContent = `${prefix}${target}${localizedSuffix}`;
+        return;
+      }
+      const obj = { val: 0 };
+      if (window.gsap) {
+        window.gsap.to(obj, {
+          val: target,
+          duration: 0.9,
+          ease: 'power3.out',
+          onUpdate: () => {
+            el.textContent = `${prefix}${Math.round(obj.val)}${localizedSuffix}`;
+          }
+        });
+      }
+    });
+  }
+
+  function initMotion() {
+    const reveals = Array.from(document.querySelectorAll('.reveal'));
+    if (prefersReducedMotion) {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    if (window.gsap && window.ScrollTrigger) {
+      const { gsap, ScrollTrigger } = window;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Make CSS reveal transition defer to GSAP so there is zero double-animation
+      reveals.forEach((el) => {
+        el.classList.add('is-visible');
+        el.style.transition = 'none';
+      });
+
+      // Hero B1 kinetic entrance timeline
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .from('.hero-pill', { y: 14, opacity: 0, duration: 0.45 })
+        .from('.hero-title', { y: 24, opacity: 0, duration: 0.58 }, '-=0.28')
+        .from('.hero-lead', { y: 18, opacity: 0, duration: 0.48 }, '-=0.34')
+        .from('.hero-cta-row', { y: 16, opacity: 0, duration: 0.45 }, '-=0.30')
+        .from('.hero-window-shell', { y: 34, rotateX: 6, scale: 0.98, opacity: 0, duration: 0.72, clearProps: 'transform' }, '-=0.25')
+        .from('.float-chip-left', { x: -24, opacity: 0, duration: 0.5 }, '-=0.40')
+        .from('.float-chip-right', { x: 24, opacity: 0, duration: 0.5 }, '-=0.42');
+
+      // KPI counters + stagger
+      const kpiGrid = document.querySelector('.kpi-grid');
+      if (kpiGrid) {
+        gsap.from('.kpi-card', {
+          y: 22,
+          opacity: 0,
+          duration: 0.52,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: kpiGrid,
+            start: 'top 88%',
+            once: true,
+            onEnter: animateKpiCounters
+          }
+        });
+      }
+
+      // Section reveals via ScrollTrigger (never stuck at opacity 0 on fast jumps)
+      document.querySelectorAll('section:not(#hero) .reveal:not(.kpi-grid)').forEach((el) => {
+        gsap.from(el, {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          }
+        });
+      });
+
+      window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+      return;
+    }
+
+    // Fallback IntersectionObserver if GSAP CDN is blocked/offline
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+      );
+      reveals.forEach((el) => revealObs.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+    }
+  }
+
+  initMotion();
+
+  // --- React to Language & Resize Events ---
+  window.addEventListener('radian:langchange', (e) => {
+    const lang = e?.detail?.lang || 'ru';
+    selectFlowStep(activeFlowKey);
+    syncDeviceCTA();
+    if (lightbox?.classList.contains('open') && lightboxSourceFrame) {
+      const img = lightboxSourceFrame.querySelector('img[src*="assets/screenshots/"]');
+      const capEl = lightboxSourceFrame.querySelector('.shot-caption span');
+      if (img && i18n) lightboxImg.setAttribute('src', i18n.localizeScreenshotPath(img.getAttribute('src'), lang));
+      if (capEl) lightboxCap.textContent = capEl.textContent;
+    }
+  });
+
+  window.addEventListener('resize', syncDeviceCTA, { passive: true });
+
+  // --- Init ---
+  if (i18n) {
+    i18n.applyLang(i18n.getInitialLang(), { persist: false });
+  }
+  selectFlowStep('query');
+  syncDeviceCTA();
+})();
