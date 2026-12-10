@@ -287,12 +287,12 @@
       'sticky.dl': 'Setup.exe',
 
       'dlModal.title': 'Radian v1.2 для Windows',
-      'dlModal.meta': 'Setup.exe · ~20 МБ · Windows 10 / 11 · 7 дней бесплатно',
+      'dlModal.meta': 'Setup.exe · ~20 МБ · Windows · 7 дней бесплатно',
       'dlModal.descDesktop': 'Нажмите кнопку ниже, чтобы скачать классический установщик, или напишите в Telegram @sillkiin — помогу с запуском и отвечу на вопросы.',
       'dlModal.descMobile': 'Radian работает на Windows 10 / 11. Удобнее всего написать в Telegram @sillkiin или скопировать ссылку, чтобы открыть её позже на компьютере.',
       'dlModal.btnDirect': 'Скачать Radian-Setup.exe',
       'dlModal.btnTg': 'Получить в Telegram @sillkiin',
-      'dlModal.btnCopy': 'Скопировать ссылку на сайт (открыть на ПК)',
+      'dlModal.btnCopy': 'Скопировать ссылку для ПК',
       'dlModal.copied': '✓ Ссылка скопирована — откройте её на Windows ПК',
       'dlModal.copyFail': 'Скопируйте адрес из адресной строки браузера'
     },
@@ -565,12 +565,12 @@
       'sticky.dl': 'Setup.exe',
 
       'dlModal.title': 'Radian v1.2 for Windows',
-      'dlModal.meta': 'Setup.exe · ~20 MB · Windows 10 / 11 · 7-day free trial',
+      'dlModal.meta': 'Setup.exe · ~20 MB · Windows · 7-day free trial',
       'dlModal.descDesktop': 'Click below to download the classic Windows installer, or message @sillkiin on Telegram for direct setup help and questions.',
       'dlModal.descMobile': 'Radian runs on Windows 10 / 11. Message @sillkiin on Telegram or copy this link to open it easily on your Windows PC.',
       'dlModal.btnDirect': 'Download Radian-Setup.exe',
       'dlModal.btnTg': 'Get via Telegram @sillkiin',
-      'dlModal.btnCopy': 'Copy site link (open on PC)',
+      'dlModal.btnCopy': 'Copy link for Windows PC',
       'dlModal.copied': '✓ Link copied — open it on your Windows PC',
       'dlModal.copyFail': 'Copy the URL from your browser address bar'
     }
