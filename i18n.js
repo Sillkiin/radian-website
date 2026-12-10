@@ -98,6 +98,9 @@
 
       // How It Works
       'how.eyebrow': 'Прозрачные статусы ответа',
+      'how.hint': 'Нажмите на любой этап или статус',
+      'how.tourPlay': '▶ Показать цикл',
+      'how.tourStop': '❚❚ Пауза',
       'how.h2': 'Система чётко отделяет проверенный факт от фрагмента для сверки',
       'how.lead': 'Перед ответом Radian сверяет исходные файлы на диске и честно маркирует результат — вы всегда видите, можно ли сразу действовать.',
       'how.s1Title': 'Ваш вопрос',
@@ -373,6 +376,9 @@
 
       // How It Works
       'how.eyebrow': 'Transparent Answer Statuses',
+      'how.hint': 'Click any step or answer status',
+      'how.tourPlay': '▶ Play flow',
+      'how.tourStop': '❚❚ Pause',
       'how.h2': 'Clearly separates verified facts from reference excerpts',
       'how.lead': 'Before answering, Radian verifies source files on disk and labels every result honestly so you always know whether to act or double-check.',
       'how.s1Title': 'Your Question',

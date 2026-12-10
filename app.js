@@ -111,12 +111,31 @@
     });
   });
 
-  // --- Interactive Flow Stepper (How It Works) ---
+  // --- Interactive Flow Stepper + Guided Cycle Tour (How It Works) ---
   const flowButtons = Array.from(document.querySelectorAll('[data-step]'));
   const flowDetailText = document.getElementById('flow-detail-text');
+  const btnFlowTour = document.getElementById('btn-flow-tour');
+  const flowOrder = ['query', 'understand', 'verify', 'verified', 'clarify', 'source', 'guard'];
   let activeFlowKey = 'query';
+  let flowTourTimer = null;
+  let flowAutoPlayed = false;
 
-  function selectFlowStep(key) {
+  function updateFlowTourButton() {
+    if (!btnFlowTour) return;
+    const playing = Boolean(flowTourTimer);
+    btnFlowTour.classList.toggle('is-playing', playing);
+    btnFlowTour.textContent = t(playing ? 'how.tourStop' : 'how.tourPlay');
+  }
+
+  function stopFlowTour() {
+    if (flowTourTimer) {
+      clearInterval(flowTourTimer);
+      flowTourTimer = null;
+      updateFlowTourButton();
+    }
+  }
+
+  function selectFlowStep(key, { animate = true } = {}) {
     activeFlowKey = key;
     flowButtons.forEach((btn) => {
       const match = btn.dataset.step === key;
@@ -129,12 +148,43 @@
     });
     const details = i18n ? i18n.getFlowDetails() : {};
     if (flowDetailText && details[key]) {
-      flowDetailText.innerHTML = details[key];
+      if (!animate) {
+        flowDetailText.innerHTML = details[key];
+      } else {
+        flowDetailText.classList.add('is-fading');
+        setTimeout(() => {
+          flowDetailText.innerHTML = details[key];
+          flowDetailText.classList.remove('is-fading');
+        }, 120);
+      }
     }
   }
 
+  function startFlowTour(sequence = flowOrder) {
+    stopFlowTour();
+    let idx = 0;
+    selectFlowStep(sequence[0]);
+    flowTourTimer = setInterval(() => {
+      idx += 1;
+      if (idx >= sequence.length) {
+        stopFlowTour();
+        return;
+      }
+      selectFlowStep(sequence[idx]);
+    }, 1500);
+    updateFlowTourButton();
+  }
+
   flowButtons.forEach((btn) => {
-    btn.addEventListener('click', () => selectFlowStep(btn.dataset.step));
+    btn.addEventListener('click', () => {
+      stopFlowTour();
+      selectFlowStep(btn.dataset.step);
+    });
+  });
+
+  btnFlowTour?.addEventListener('click', () => {
+    if (flowTourTimer) stopFlowTour();
+    else startFlowTour(flowOrder);
   });
 
   // --- Mobile Comparison Competitor Switcher ---
@@ -317,7 +367,7 @@
       }, { passive: true });
 
       heroStage.addEventListener('pointerleave', () => {
-        heroShell.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        heroShell.style.transform = '';
       });
     }
   }
@@ -397,6 +447,71 @@
         });
       }
 
+      // Reading progress bar (GPU scaleX, zero layout thrash)
+      const progressBar = document.getElementById('scroll-progress-bar');
+      if (progressBar) {
+        gsap.to(progressBar, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2
+          }
+        });
+      }
+
+      // Subtle scroll parallax on Hero floating chips (desktop only)
+      if (hasFinePointer) {
+        gsap.to('.float-chip-left', {
+          y: -18,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
+        });
+        gsap.to('.float-chip-right', {
+          y: 18,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
+        });
+      }
+
+      // Auto-play a single gentle 1 -> 2 -> 3 -> Verified walkthrough when #how-it-works enters view
+      const flowBox = document.getElementById('flow-box');
+      if (flowBox) {
+        ScrollTrigger.create({
+          trigger: flowBox,
+          start: 'top 76%',
+          once: true,
+          onEnter: () => {
+            if (!flowAutoPlayed) {
+              flowAutoPlayed = true;
+              startFlowTour(['query', 'understand', 'verify', 'verified']);
+            }
+          }
+        });
+      }
+
+      // Balanced staggered micro-reveals on key card groups
+      const staggerGroups = [
+        { parent: '.roles-grid', items: '.role-card', stagger: 0.08 },
+        { parent: '.privacy-cards', items: '.mini-card', stagger: 0.07 },
+        { parent: '.offer-steps', items: '.mini-step', stagger: 0.09 }
+      ];
+      staggerGroups.forEach(({ parent, items, stagger }) => {
+        const container = document.querySelector(parent);
+        if (!container) return;
+        gsap.from(container.querySelectorAll(items), {
+          y: 18,
+          opacity: 0,
+          duration: 0.48,
+          stagger,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: container, start: 'top 86%', once: true }
+        });
+      });
+
       // Section reveals via ScrollTrigger (never stuck at opacity 0 on fast jumps)
       document.querySelectorAll('section:not(#hero) .reveal:not(.kpi-grid)').forEach((el) => {
         gsap.from(el, {
@@ -441,7 +556,8 @@
   // --- React to Language & Resize Events ---
   window.addEventListener('radian:langchange', (e) => {
     const lang = e?.detail?.lang || 'ru';
-    selectFlowStep(activeFlowKey);
+    selectFlowStep(activeFlowKey, { animate: false });
+    updateFlowTourButton();
     syncDeviceCTA();
     if (lightbox?.classList.contains('open') && lightboxSourceFrame) {
       const img = lightboxSourceFrame.querySelector('img[src*="assets/screenshots/"]');
