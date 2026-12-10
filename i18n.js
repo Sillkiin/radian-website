@@ -41,7 +41,7 @@
       // Hero B1
       'hero.pill': 'Для Windows · Setup.exe ~20 МБ · 100% локально',
       'hero.h1': 'Думайте свободно.<br><span class="text-gradient">Radian помнит всё.</span>',
-      'hero.lead': 'Личный Google для папок на вашем ПК: за ~15 мс находит точную строку в Word, Excel, PowerPoint, PDF и заметках, сохраняет проверенные решения и работает с любой нейросетью — без облака и выдумок.',
+      'hero.lead': 'Быстрый локальный поисковик по папкам на вашем ПК: за ~15 мс находит точную строку в Word, Excel, PowerPoint, PDF и заметках, сохраняет проверенные решения и работает с любой нейросетью — без загрузки файлов в облако.',
       'hero.ctaDownload': 'Скачать · 7 дней бесплатно',
       'hero.ctaTelegram': 'Telegram @sillkiin',
       'hero.subnoteDesktop': 'Классический установщик Windows · без Python и облака · интерфейс RU / EN',
@@ -64,8 +64,8 @@
       'kpi.k2Num': '~15 мс',
       'kpi.k2Title': 'среднее время ответа',
       'kpi.k2Desc': 'Сразу с именем файла, номером строки и подсветкой цитаты',
-      'kpi.k3Title': 'точность на 130 тестах',
-      'kpi.k3Desc': '0 ложных срабатываний и контроль правок исходного файла',
+      'kpi.k3Title': 'проверок пройдено',
+      'kpi.k3Desc': 'По внутренним тестам — с опорой на файл и контролем правок на диске',
       'kpi.k4Title': 'вызов из любого окна',
       'kpi.k4Desc': 'Живёт в трее Windows и открывается поверх Word, Excel или браузера',
 
@@ -97,9 +97,9 @@
       'roles.r3Text': 'Работает офлайн или с любой моделью на равных — все прошлые решения и конспекты всегда под рукой.',
 
       // How It Works
-      'how.eyebrow': 'Точность без догадок',
-      'how.h2': 'Система никогда не выдаёт догадку за проверенный факт',
-      'how.lead': 'Перед ответом Radian проверяет исходные файлы на диске и честно маркирует результат — вы всегда знаете, можно ли сразу действовать.',
+      'how.eyebrow': 'Прозрачные статусы ответа',
+      'how.h2': 'Система чётко отделяет проверенный факт от фрагмента для сверки',
+      'how.lead': 'Перед ответом Radian сверяет исходные файлы на диске и честно маркирует результат — вы всегда видите, можно ли сразу действовать.',
       'how.s1Title': 'Ваш вопрос',
       'how.s1Sub': 'Обычными словами или кодом ошибки',
       'how.s2Title': 'Разбор смысла',
@@ -158,6 +158,8 @@
       'feat.b3Badge': '3 · Свобода выбора ИИ',
       'feat.b3Title': 'Подключайте любую нейросеть — или работайте вообще без неё',
       'feat.b3Lead': 'ИИ отвечает строго по вашим файлам с кликабельными ссылками [1], [2] и превращает удачный разбор в новую карточку за 1 клик.',
+      'feat.groupApi': 'Облачные модели по вашему API-ключу',
+      'feat.groupLocal': 'Локальные движки без интернета и ключей',
       'feat.ollama': 'Ollama (локально)',
       'feat.b3p1': '<strong>Без привязки к бренду:</strong> меняйте модель в любой момент или ищите локально без API-ключей.',
       'feat.b3p2': '<strong>Общая память MCP без Python:</strong> встроено прямо в <code class="inline-code">Radian.exe</code> — внешние ИИ-помощники подключаются на равных.',
@@ -231,6 +233,7 @@
       'cmp.r5c2': '<span class="cmp-bad">Подписка каждый месяц</span><br>Лимиты загрузки и привязка к одному сервису',
       'cmp.r5c3': '<span class="cmp-warn">Расход токенов</span><br>Фоновые вызовы агента тратят API-баланс',
       'cmp.r5c4': '<span class="cmp-bad">Нет ИИ</span><br>Нельзя разобрать сложный вопрос по документам',
+      'cmp.footnote': 'Сравнение носит информационный характер. Упомянутые названия и товарные знаки принадлежат их законным правообладателям.',
 
       // Offer
       'offer.eyebrow': 'Простой старт без риска',
@@ -268,7 +271,13 @@
 
       // Footer & Sticky & Download Modal
       'footer.tag': 'Локальный ИИ-поисковик для Windows 10 / 11',
-      'footer.copy': '© 2026 Radian · 100% локальная работа на вашем ПК',
+      'footer.legal': 'Правовая информация и 152-ФЗ',
+      'footer.copy': '© 2026 Radian · Не является публичной офертой (ст. 437 ГК РФ)',
+      'legal.title': 'Правовая информация и конфиденциальность',
+      'legal.p1': '<strong>1. Персональные данные (152-ФЗ):</strong> данный сайт носит исключительно информационный характер и не собирает, не хранит и не передаёт персональные данные посетителей. На сайте отсутствуют формы ввода, регистрация, платёжные шлюзы и рекламные трекеры. Локальное хранилище браузера (<code class="inline-code">localStorage</code>) используется только на вашем устройстве для запоминания темы и языка интерфейса.',
+      'legal.p2': '<strong>2. Локальная работа программы:</strong> Radian индексирует файлы и хранит базу знаний на устройстве пользователя без отправки документов разработчику. Подключение сторонних облачных ИИ-моделей по API выполняется пользователем самостоятельно по своему усмотрению и на условиях выбранного провайдера.',
+      'legal.p3': '<strong>3. Отказ от публичной оферты (ст. 437 ГК РФ):</strong> сведения на сайте, включая ориентировочные показатели скорости (~15 мс) и результаты внутренних тестов (130 проверочных сценариев), приведены в информационных целях и не являются публичной офертой. Актуальные условия лицензирования уточняются при обращении в Telegram <code class="inline-code">@sillkiin</code>.',
+      'legal.p4': '<strong>4. Товарные знаки:</strong> Windows, Word, Excel, PowerPoint, PDF, Telegram, ChatGPT, Notion и иные упомянутые названия принадлежат их законным правообладателям и используются исключительно для обозначения совместимости и сравнительного описания.',
       'sticky.title': '7 дней бесплатно',
       'sticky.sub': 'Windows · ~20 МБ',
       'sticky.tg': 'Telegram',
@@ -307,7 +316,7 @@
       // Hero B1
       'hero.pill': 'For Windows · Setup.exe ~20 MB · 100% Local',
       'hero.h1': 'Think freely.<br><span class="text-gradient">Radian remembers everything.</span>',
-      'hero.lead': 'Your private Google for folders on Windows: finds the exact line across Word, Excel, PowerPoint, PDF, and notes in ~15 ms, saves proven solutions, and works with any AI — zero cloud, zero hallucinations.',
+      'hero.lead': 'Fast local search across your Windows folders: finds the exact line in Word, Excel, PowerPoint, PDF, and notes in ~15 ms, saves proven solutions, and works with any AI — without uploading files to the cloud.',
       'hero.ctaDownload': 'Download · 7 Days Free',
       'hero.ctaTelegram': 'Telegram @sillkiin',
       'hero.subnoteDesktop': 'Classic Windows installer · No Python or cloud · RU / EN interface',
@@ -330,8 +339,8 @@
       'kpi.k2Num': '~15 ms',
       'kpi.k2Title': 'average response time',
       'kpi.k2Desc': 'Delivered with exact file name, line number, and highlighted excerpt',
-      'kpi.k3Title': 'accuracy across 130 checks',
-      'kpi.k3Desc': 'Zero false positives plus live freshness checks on disk edits',
+      'kpi.k3Title': 'verification checks passed',
+      'kpi.k3Desc': 'In internal test scenarios — file-grounded with live edit checks on disk',
       'kpi.k4Title': 'global hotkey anywhere',
       'kpi.k4Desc': 'Lives in your Windows tray and opens over Word, Excel, or browser',
 
@@ -363,9 +372,9 @@
       'roles.r3Text': 'Work offline or connect any model on equal terms — all past fixes and notes stay one shortcut away.',
 
       // How It Works
-      'how.eyebrow': 'Accuracy Without Guesswork',
-      'how.h2': 'Never mistakes a guess for a verified fact',
-      'how.lead': 'Before answering, Radian verifies the source files on disk and gives every result an honest status so you always know whether to act or double-check.',
+      'how.eyebrow': 'Transparent Answer Statuses',
+      'how.h2': 'Clearly separates verified facts from reference excerpts',
+      'how.lead': 'Before answering, Radian verifies source files on disk and labels every result honestly so you always know whether to act or double-check.',
       'how.s1Title': 'Your Question',
       'how.s1Sub': 'Plain language or error code',
       'how.s2Title': 'Intent Parsing',
@@ -424,6 +433,8 @@
       'feat.b3Badge': '3 · AI Freedom',
       'feat.b3Title': 'Connect any AI model — or work completely offline',
       'feat.b3Lead': 'AI responds strictly from your files with clickable [1], [2] citations and turns a helpful breakdown into a verified card in one click.',
+      'feat.groupApi': 'Cloud models with your own API key',
+      'feat.groupLocal': 'Local runners without internet or API keys',
       'feat.ollama': 'Ollama (local)',
       'feat.b3p1': '<strong>Zero vendor lock-in:</strong> switch models anytime or run local search with zero API keys.',
       'feat.b3p2': '<strong>Built-in MCP memory, no Python:</strong> bundled right inside <code class="inline-code">Radian.exe</code> so external AI assistants connect on equal terms.',
@@ -497,6 +508,7 @@
       'cmp.r5c2': '<span class="cmp-bad">Monthly subscription</span><br>Upload caps and single-vendor lock-in',
       'cmp.r5c3': '<span class="cmp-warn">Token burn</span><br>Background agent loops consume API balance',
       'cmp.r5c4': '<span class="cmp-bad">No AI</span><br>Cannot synthesize answers across documents',
+      'cmp.footnote': 'Comparison is for informational purposes only. All product names and trademarks belong to their respective owners.',
 
       // Offer
       'offer.eyebrow': 'Risk-Free Start',
@@ -534,7 +546,13 @@
 
       // Footer & Sticky & Download Modal
       'footer.tag': 'Private Local AI Search for Windows 10 / 11',
-      'footer.copy': '© 2026 Radian · 100% local on your PC',
+      'footer.legal': 'Legal & Privacy Notice',
+      'footer.copy': '© 2026 Radian · Informational website, not a public offer',
+      'legal.title': 'Legal Notice & Privacy',
+      'legal.p1': '<strong>1. Personal Data:</strong> This website is purely informational and does not collect, store, or transmit personal data. There are no input forms, accounts, payment gateways, or ad trackers. Browser <code class="inline-code">localStorage</code> is used solely on your device to remember your chosen theme and language.',
+      'legal.p2': '<strong>2. Local Operation:</strong> Radian indexes files and stores your knowledge base locally on your Windows PC without sending documents to the developer. Connecting third-party cloud LLM APIs is entirely optional and governed by the chosen provider’s terms.',
+      'legal.p3': '<strong>3. Informational Notice:</strong> Metrics such as ~15 ms search latency and 130 internal verification checks reflect internal test benchmarks and are provided for informational purposes only. Current licensing details are confirmed via Telegram <code class="inline-code">@sillkiin</code>.',
+      'legal.p4': '<strong>4. Trademarks:</strong> Windows, Word, Excel, PowerPoint, PDF, Telegram, ChatGPT, Notion, and other mentioned names belong to their respective owners.',
       'sticky.title': '7 Days Free',
       'sticky.sub': 'Windows · ~20 MB',
       'sticky.tg': 'Telegram',

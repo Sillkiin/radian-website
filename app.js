@@ -98,7 +98,10 @@
           imgEl.classList.add('is-switching');
           const nextSrc = btn.dataset.img;
           const nextCap = btn.dataset.cap || '';
+          const stage = imgEl.closest('.shot-stage');
+          const isDialog = /02_search_source_drawer|04_dialog_|06_dialog_/.test(nextSrc);
           setTimeout(() => {
+            if (stage) stage.classList.toggle('is-dialog', isDialog);
             imgEl.setAttribute('src', nextSrc);
             if (capEl) capEl.textContent = nextCap;
             requestAnimationFrame(() => imgEl.classList.remove('is-switching'));
@@ -240,10 +243,36 @@
     }
   });
 
+  // --- Legal & Privacy Modal ---
+  const legalModal = document.getElementById('legal-modal');
+  const legalOpen = document.getElementById('btn-legal-open');
+  const legalClose = document.getElementById('legal-modal-close');
+
+  function openLegalModal() {
+    if (!legalModal) return;
+    legalModal.classList.add('open');
+    legalModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLegalModal() {
+    if (!legalModal) return;
+    legalModal.classList.remove('open');
+    legalModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  legalOpen?.addEventListener('click', openLegalModal);
+  legalClose?.addEventListener('click', closeLegalModal);
+  legalModal?.addEventListener('click', (e) => {
+    if (e.target === legalModal) closeLegalModal();
+  });
+
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (lightbox?.classList.contains('open')) closeLightbox();
       if (dlModal?.classList.contains('open')) closeDownloadModal();
+      if (legalModal?.classList.contains('open')) closeLegalModal();
     }
   });
 
