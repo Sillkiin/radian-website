@@ -326,6 +326,37 @@
     }
   });
 
+  // --- Smart Auto-Hiding Header (Headroom: hide on scroll down, reveal on scroll up) ---
+  const siteHeader = document.getElementById('site-header');
+  if (siteHeader) {
+    let lastY = window.scrollY || 0;
+    let ticking = false;
+
+    function updateHeaderVisibility() {
+      ticking = false;
+      const y = window.scrollY || 0;
+      const delta = y - lastY;
+      const anyModalOpen = Boolean(document.querySelector('.modal-backdrop.open'));
+      const headerFocused = siteHeader.matches(':focus-within');
+
+      if (y < 90 || anyModalOpen || headerFocused) {
+        siteHeader.classList.remove('is-hidden');
+      } else if (delta > 8) {
+        siteHeader.classList.add('is-hidden');
+      } else if (delta < -6) {
+        siteHeader.classList.remove('is-hidden');
+      }
+      lastY = y;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateHeaderVisibility);
+      }
+    }, { passive: true });
+  }
+
   // --- Sticky Mobile CTA Bar (appears after scrolling past Hero CTAs) ---
   const stickyBar = document.getElementById('mobile-sticky-bar');
   const heroSection = document.getElementById('hero');
