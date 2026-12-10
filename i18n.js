@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Radian v1.2 — Commercial Website RU / EN Localization
+   Radian v1.2.1 — Commercial Website RU / EN Localization
    Supports ?lang=en / ?lang=ru query params and localStorage persistence
    ========================================================================== */
 
@@ -20,8 +20,8 @@
 
   const DICT = {
     ru: {
-      'meta.title': 'Radian v1.2 — Локальный ИИ-поисковик по вашим файлам на Windows',
-      'meta.description': 'Radian v1.2 для Windows (Setup.exe, ~20 МБ): 7 дней бесплатно на пробу, интерфейс RU / EN, мгновенный поиск по Word, Excel, PowerPoint, PDF и заметкам за ~15 мс с точной ссылкой на строку. 100% локально, без облака и подписок.',
+      'meta.title': 'Radian v1.2.1 — Локальный ИИ-поисковик по вашим файлам на Windows',
+      'meta.description': 'Radian v1.2.1 для Windows (Setup.exe, ~20 МБ): 7 дней бесплатно на пробу, интерфейс RU / EN, мгновенный поиск по Word, Excel, PowerPoint, PDF и заметкам за ~15 мс с точной ссылкой на строку. 100% локально, без облака и подписок.',
 
       'nav.how': 'Как работает',
       'nav.features': 'Возможности',
@@ -56,7 +56,7 @@
       'hero.cap3': 'Разбор с ИИ: ответ появляется в реальном времени с кликабельными ссылками [1] на строки документа',
       'hero.tab4': 'Приватность и бэкап',
       'hero.cap4': 'Вкладка «Обзор»: автоиндексация, резервная копия SQLite в 1 клик и автопропуск файлов с паролями',
-      'hero.imgAlt': 'Интерфейс Radian v1.2 на Windows',
+      'hero.imgAlt': 'Интерфейс Radian v1.2.1 на Windows',
 
       // KPI Strip
       'kpi.k1Title': 'форматов из коробки',
@@ -207,7 +207,7 @@
       'cmp.mHermes': 'vs Hermes / агенты',
       'cmp.mWin': 'vs Поиск Windows',
       'cmp.th0': 'Критерий',
-      'cmp.th1': 'Radian v1.2',
+      'cmp.th1': 'Radian v1.2.1',
       'cmp.th2': 'Облачные ИИ<br>(ChatGPT, Notion AI)',
       'cmp.th3': 'Hermes и консольные<br>ИИ-агенты',
       'cmp.th4': 'Обычный поиск<br>Windows / папки',
@@ -241,7 +241,7 @@
       // Offer
       'offer.eyebrow': 'Простой старт без риска',
       'offer.h2': '7 дней бесплатно на пробу',
-      'offer.sub': 'Тестируйте все функции Radian v1.2 на своих реальных папках без ограничений. Понравится — переходите на бессрочную лицензию без облака и ежемесячных подписок.',
+      'offer.sub': 'Тестируйте все функции Radian v1.2.1 на своих реальных папках без ограничений. Понравится — переходите на бессрочную лицензию без облака и ежемесячных подписок.',
       'offer.p1': 'Полный функционал 7 дней бесплатно · без привязки карты',
       'offer.p2': 'Далее — бессрочная лицензия без обязательной абонентки',
       'offer.p3': 'Классический установщик Windows Setup.exe (~20 МБ), без Python',
@@ -286,11 +286,11 @@
       'sticky.tg': 'Telegram',
       'sticky.dl': 'Setup.exe',
 
-      'dlModal.title': 'Radian v1.2 для Windows',
+      'dlModal.title': 'Radian v1.2.1 для Windows',
       'dlModal.meta': 'Setup.exe · ~20 МБ · Windows · 7 дней бесплатно',
       'dlModal.descDesktop': 'Нажмите кнопку ниже, чтобы скачать классический установщик, или напишите в Telegram @sillkiin — помогу с запуском и отвечу на вопросы.',
       'dlModal.descMobile': 'Radian работает на Windows 10 / 11. Удобнее всего написать в Telegram @sillkiin или скопировать ссылку, чтобы открыть её позже на компьютере.',
-      'dlModal.btnDirect': 'Скачать Radian-Setup.exe',
+      'dlModal.btnDirect': 'Скачать Radian-1.2.1-Setup.exe',
       'dlModal.btnTg': 'Получить в Telegram @sillkiin',
       'dlModal.btnCopy': 'Скопировать ссылку для ПК',
       'dlModal.copied': '✓ Ссылка скопирована — откройте её на Windows ПК',
@@ -298,8 +298,8 @@
     },
 
     en: {
-      'meta.title': 'Radian v1.2 — Private Local AI Search for Your Windows PC',
-      'meta.description': 'Radian v1.2 for Windows (Setup.exe, ~20 MB): 7-day free trial, RU / EN UI, instant ~15 ms search across Word, Excel, PowerPoint, PDF, and notes with exact line citations. 100% local, zero cloud.',
+      'meta.title': 'Radian v1.2.1 — Private Local AI Search for Your Windows PC',
+      'meta.description': 'Radian v1.2.1 for Windows (Setup.exe, ~20 MB): 7-day free trial, RU / EN UI, instant ~15 ms search across Word, Excel, PowerPoint, PDF, and notes with exact line citations. 100% local, zero cloud.',
 
       'nav.how': 'How It Works',
       'nav.features': 'Features',
@@ -334,7 +334,7 @@
       'hero.cap3': 'AI Breakdown: real-time response with clickable [1] line citations strictly grounded in your files',
       'hero.tab4': 'Privacy & Backup',
       'hero.cap4': 'Overview tab: background indexing, 1-click SQLite backup, and automatic password-file skipping',
-      'hero.imgAlt': 'Radian v1.2 Windows interface',
+      'hero.imgAlt': 'Radian v1.2.1 Windows interface',
 
       // KPI Strip
       'kpi.k1Title': 'formats out of the box',
@@ -485,7 +485,7 @@
       'cmp.mHermes': 'vs Hermes / Agents',
       'cmp.mWin': 'vs Windows Search',
       'cmp.th0': 'Criterion',
-      'cmp.th1': 'Radian v1.2',
+      'cmp.th1': 'Radian v1.2.1',
       'cmp.th2': 'Cloud AI & Wikis<br>(ChatGPT, Notion AI)',
       'cmp.th3': 'Hermes & CLI<br>AI Agents',
       'cmp.th4': 'Built-in Windows<br>Search / Folders',
@@ -519,7 +519,7 @@
       // Offer
       'offer.eyebrow': 'Risk-Free Start',
       'offer.h2': '7 days free to try on your own files',
-      'offer.sub': 'Test every feature of Radian v1.2 on your real Windows folders with zero limits. Love it? Move to a lifetime license with no cloud fees or recurring subscriptions.',
+      'offer.sub': 'Test every feature of Radian v1.2.1 on your real Windows folders with zero limits. Love it? Move to a lifetime license with no cloud fees or recurring subscriptions.',
       'offer.p1': 'Full functionality free for 7 days · no credit card required',
       'offer.p2': 'Followed by a lifetime license — no mandatory subscriptions',
       'offer.p3': 'Classic Windows installer Setup.exe (~20 MB), zero Python',
@@ -564,11 +564,11 @@
       'sticky.tg': 'Telegram',
       'sticky.dl': 'Setup.exe',
 
-      'dlModal.title': 'Radian v1.2 for Windows',
+      'dlModal.title': 'Radian v1.2.1 for Windows',
       'dlModal.meta': 'Setup.exe · ~20 MB · Windows · 7-day free trial',
       'dlModal.descDesktop': 'Click below to download the classic Windows installer, or message @sillkiin on Telegram for direct setup help and questions.',
       'dlModal.descMobile': 'Radian runs on Windows 10 / 11. Message @sillkiin on Telegram or copy this link to open it easily on your Windows PC.',
-      'dlModal.btnDirect': 'Download Radian-Setup.exe',
+      'dlModal.btnDirect': 'Download Radian-1.2.1-Setup.exe',
       'dlModal.btnTg': 'Get via Telegram @sillkiin',
       'dlModal.btnCopy': 'Copy link for Windows PC',
       'dlModal.copied': '✓ Link copied — open it on your Windows PC',

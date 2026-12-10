@@ -1,15 +1,15 @@
 /* ==========================================================================
-   Radian v1.2 — Commercial Website Controller
+   Radian v1.2.1 — Commercial Website Controller
    Configure your direct Setup.exe download link & Telegram URL below
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  // === SITE CONFIGURATION (update downloadUrl when Setup.exe is hosted) ===
+  // === SITE CONFIGURATION (exact installer shipped with Radian v1.2.1) ===
   const SITE_CONFIG = {
-    downloadUrl: './downloads/Radian-Setup.exe', // or GitHub Releases URL e.g. https://github.com/.../Radian-Setup.exe
-    hasDirectFile: false, // set to true once Setup.exe is uploaded to downloadUrl for instant 1-click download on Desktop
+    downloadUrl: './downloads/Radian-1.2.1-Setup.exe',
+    hasDirectFile: true, // 1-click download on Desktop, Telegram/copy-link kept for mobile
     telegramUrl: 'https://t.me/sillkiin'
   };
 
@@ -251,7 +251,11 @@
 
   if (dlDirectLink) {
     dlDirectLink.setAttribute('href', SITE_CONFIG.hasDirectFile ? SITE_CONFIG.downloadUrl : SITE_CONFIG.telegramUrl);
-    if (!SITE_CONFIG.hasDirectFile) {
+    if (SITE_CONFIG.hasDirectFile) {
+      dlDirectLink.setAttribute('download', 'Radian-1.2.1-Setup.exe');
+      dlDirectLink.removeAttribute('target');
+      dlDirectLink.removeAttribute('rel');
+    } else {
       dlDirectLink.removeAttribute('download');
       dlDirectLink.setAttribute('target', '_blank');
       dlDirectLink.setAttribute('rel', 'noopener noreferrer');
@@ -448,16 +452,17 @@
         el.style.transition = 'none';
       });
 
-      // Hero B1 kinetic entrance timeline
+      // Hero entrance: full cycle < 1.2s; product UI animates in from the first frame.
+      // Only GPU-friendly properties (transform, opacity) are used.
       const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       heroTl
-        .from('.hero-pill', { y: 14, opacity: 0, duration: 0.45 })
-        .from('.hero-title', { y: 24, opacity: 0, duration: 0.58 }, '-=0.28')
-        .from('.hero-lead', { y: 18, opacity: 0, duration: 0.48 }, '-=0.34')
-        .from('.hero-cta-row', { y: 16, opacity: 0, duration: 0.45 }, '-=0.30')
-        .from('.hero-window-shell', { y: 34, rotateX: 6, scale: 0.98, opacity: 0, duration: 0.72, clearProps: 'transform' }, '-=0.25')
-        .from('.float-chip-left', { x: -24, opacity: 0, duration: 0.5 }, '-=0.40')
-        .from('.float-chip-right', { x: 24, opacity: 0, duration: 0.5 }, '-=0.42');
+        .from('.hero-window-shell', { y: 18, scale: 0.995, opacity: 0, duration: 0.55, clearProps: 'transform' }, 0)
+        .from('.hero-pill', { y: 10, opacity: 0, duration: 0.30 }, 0)
+        .from('.hero-title', { y: 18, opacity: 0, duration: 0.38 }, 0.05)
+        .from('.hero-lead', { y: 14, opacity: 0, duration: 0.34 }, 0.12)
+        .from('.hero-cta-row', { y: 12, opacity: 0, duration: 0.32 }, 0.20)
+        .from('.float-chip-left', { x: -16, opacity: 0, duration: 0.30 }, 0.40)
+        .from('.float-chip-right', { x: 16, opacity: 0, duration: 0.30 }, 0.40);
 
       // KPI counters + stagger
       const kpiGrid = document.querySelector('.kpi-grid');
