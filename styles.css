@@ -931,6 +931,23 @@ body.is-mobile-device .hero-cta-row {
   font-size: 11px;
 }
 
+.kpi-any-key {
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.kpi-key-icon {
+  color: var(--accent-bright);
+  flex: none;
+}
+
+.kpi-any-label {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
 .kpi-title {
   font-size: 14px;
   font-weight: 700;

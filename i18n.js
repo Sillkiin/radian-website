@@ -67,7 +67,8 @@
       'kpi.k3Title': 'проверок пройдено',
       'kpi.k3Desc': 'По внутренним тестам — с опорой на файл и контролем правок на диске',
       'kpi.k4Title': 'вызов из любого окна',
-      'kpi.k4Desc': 'По умолчанию Ctrl+Alt+K — назначьте любую комбинацию или отключите вызов',
+      'kpi.k4KeyLabel': 'любая клавиша',
+      'kpi.k4Desc': 'Своя комбинация клавиш — или полностью без вызова',
 
       // Pain & Solution + Roles
       'pain.eyebrow': 'Зачем это нужно прямо сейчас',
@@ -175,7 +176,7 @@
       'feat.b4Badge': '4 · Компактный режим',
       'feat.b4Title': 'Держите Radian сбоку экрана рядом с работой',
       'feat.b4Lead': 'Компактное окно аккуратно встаёт рядом с Word, Excel или браузером — всё читаемо, ничего не обрезается и не мешает.',
-      'feat.b4p1': '<strong>Горячая клавиша вызова окна:</strong> по умолчанию <code class="inline-code">Ctrl+Alt+K</code>, но назначается любая комбинация — включая F-клавиши; отключается Backspace. Окно мгновенно всплывает поверх Word, Excel или браузера.',
+      'feat.b4p1': '<strong>Горячая клавиша вызова окна:</strong> назначьте любую комбинацию — включая F-клавиши; при необходимости вызов можно отключить. Окно мгновенно всплывает поверх Word, Excel или браузера.',
       'feat.b4p2': '<strong>Полностью RU / EN, включая ответы поиска:</strong> в 1.2.4 статусы и сообщения движка локализованы; две темы переключаются в 1 клик.',
       'feat.b4p3': '<strong>Отдельные базы для разных проектов:</strong> работа, клиенты и личные заметки не смешиваются.',
       'feat.b4Alt': 'Компактное окно Radian в Windows',
@@ -254,7 +255,7 @@
       'offer.st2Title': 'Выберите папку с файлами',
       'offer.st2Text': 'Word, Excel, PowerPoint, PDF или заметки — можно подключить несколько проектов.',
       'offer.st3Title': 'Вызовите Radian своей клавишей',
-      'offer.st3Text': 'По умолчанию Ctrl+Alt+K; в 1.2.4 подойдёт любая комбинация клавиш — назначьте её в окне Radian или отключите. Окно появится поверх любой программы, а точная строка — за ~15 мс.',
+      'offer.st3Text': 'Назначьте любую комбинацию клавиш в окне Radian или отключите вызов. Окно появится поверх любой программы, а точная строка — за ~15 мс.',
 
       // FAQ
       'faq.eyebrow': 'Частые вопросы',
@@ -271,8 +272,8 @@
       'faq.a5': 'Поиск Windows ищет только по именам файлов и точным словам, выдавая шумный список без ответа. ChatGPT требует вручную загружать документы в чужое облако и может выдумывать факты. Radian объединяет мгновенный локальный поиск, точную цитату со строкой и память проверенных решений.',
       'faq.q6': 'Я открыл сайт с телефона в Threads — как удобнее попробовать на ПК?',
       'faq.a6': 'Нажмите «Telegram @sillkiin» (переписка и ссылка на установщик сохранятся в вашем Telegram на компьютере) или нажмите «Скачать» и скопируйте ссылку на сайт в 1 клик, чтобы открыть её позже на Windows.',
-      'faq.q7': 'Можно ли заменить Ctrl+Alt+K на другую клавишу?',
-      'faq.a7': 'Да. В Radian 1.2.4 вызов окна назначается любой комбинацией: по умолчанию Ctrl+Alt+K, но подходят и F-клавиши, Enter или другое сочетание. Откройте поле «Вызов окна» в интерфейсе, нажмите его и введите свою комбинацию; Backspace отключает хоткей. Radian всплывает поверх Word, Excel или браузера.',
+      'faq.q7': 'Можно ли назначить свою комбинацию клавиш?',
+      'faq.a7': 'Да. В Radian 1.2.4 вызов окна назначается любой комбинацией: подходят F-клавиши, Enter и другие сочетания. Откройте поле «Вызов окна» в интерфейсе, нажмите его и введите свою комбинацию; при необходимости вызов можно отключить. Radian всплывает поверх Word, Excel или браузера.',
 
       // Footer & Sticky & Download Modal
       'footer.tag': 'Локальный ИИ-поисковик для Windows 10 / 11',
@@ -347,7 +348,8 @@
       'kpi.k3Title': 'verification checks passed',
       'kpi.k3Desc': 'In internal test scenarios — file-grounded with live edit checks on disk',
       'kpi.k4Title': 'global hotkey anywhere',
-      'kpi.k4Desc': 'Default Ctrl+Alt+K — remap to any combination or disable the shortcut',
+      'kpi.k4KeyLabel': 'any key',
+      'kpi.k4Desc': 'Your own key combination — or no shortcut at all',
 
       // Pain & Solution + Roles
       'pain.eyebrow': 'Why It Matters Today',
@@ -455,7 +457,7 @@
       'feat.b4Badge': '4 · Compact Mode',
       'feat.b4Title': 'Dock Radian neatly beside your work',
       'feat.b4Lead': 'The compact window sits cleanly beside Word, Excel, or your browser — crisp layout with nothing clipped or distracting.',
-      'feat.b4p1': '<strong>Custom global hotkey:</strong> defaults to <code class="inline-code">Ctrl+Alt+K</code>, but any combination works — function keys included; Backspace disables it. The window pops up over Word, Excel, or your browser instantly.',
+      'feat.b4p1': '<strong>Custom global hotkey:</strong> assign any combination — function keys included; you can turn the shortcut off. The window pops up over Word, Excel, or your browser instantly.',
       'feat.b4p2': '<strong>Fully RU / EN, including search replies:</strong> v1.2.4 localizes backend statuses and hints; two themes switch in one click.',
       'feat.b4p3': '<strong>Isolated project workspaces:</strong> keep client folders, work SOPs, and personal notes cleanly separated.',
       'feat.b4Alt': 'Compact Radian window on Windows',
@@ -534,7 +536,7 @@
       'offer.st2Title': 'Pick your folder',
       'offer.st2Text': 'Word, Excel, PowerPoint, PDF, or notes — add as many projects as you like.',
       'offer.st3Title': 'Summon Radian with your own hotkey',
-      'offer.st3Text': 'The default is Ctrl+Alt+K; in v1.2.4 any combination works — set it in Radian or disable it. The window appears over any app with the exact source line in ~15 ms.',
+      'offer.st3Text': 'Assign any key combination in Radian or turn the shortcut off. The window appears over any app with the exact source line in ~15 ms.',
 
       // FAQ
       'faq.eyebrow': 'FAQ',
@@ -551,8 +553,8 @@
       'faq.a5': 'Windows Search only matches filenames and exact words, returning a noisy file list. ChatGPT requires uploading private files to a cloud and can hallucinate details. Radian gives you instant local search, exact line citations, and a living memory of verified fixes.',
       'faq.q6': 'I opened this link from Threads on my phone — how should I try it on PC?',
       'faq.a6': 'Tap “Telegram @sillkiin” (your chat and installer link sync automatically to Telegram Desktop) or tap “Download” and copy this link in 1 tap to open later on Windows.',
-      'faq.q7': 'Can I replace Ctrl+Alt+K with another key?',
-      'faq.a7': 'Yes. In Radian 1.2.4 the global call hotkey accepts any combination — Ctrl+Alt+K is only the default; function keys, Enter, and other combos work too. Open the “Global call” field in the app, press it and type your combination, or disable the shortcut with Backspace. Radian then appears over Word, Excel, or your browser.',
+      'faq.q7': 'Can I assign my own hotkey?',
+      'faq.a7': 'Yes. In Radian 1.2.4 the global call hotkey accepts any combination — function keys, Enter, and other combos work. Open the “Global call” field in the app, press it and type your combination, or turn the shortcut off. Radian then appears over Word, Excel, or your browser.',
 
       // Footer & Sticky & Download Modal
       'footer.tag': 'Private Local AI Search for Windows 10 / 11',

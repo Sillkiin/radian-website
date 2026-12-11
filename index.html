@@ -195,9 +195,12 @@
             <p class="kpi-desc" data-i18n="kpi.k3Desc">По внутренним тестам — с опорой на файл и контролем правок на диске</p>
           </div>
           <div class="glass-card kpi-card">
-            <div class="kpi-num kpi-keycap-row"><kbd class="keycap">Ctrl</kbd><span class="key-plus">+</span><kbd class="keycap">Alt</kbd><span class="key-plus">+</span><kbd class="keycap">K</kbd></div>
+            <div class="kpi-num kpi-keycap-row kpi-any-key">
+              <svg class="kpi-key-icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></svg>
+              <span class="kpi-any-label" data-i18n="kpi.k4KeyLabel">любая клавиша</span>
+            </div>
             <div class="kpi-title" data-i18n="kpi.k4Title">вызов из любого окна</div>
-            <p class="kpi-desc" data-i18n="kpi.k4Desc">По умолчанию Ctrl+Alt+K — назначьте любую комбинацию или отключите вызов</p>
+            <p class="kpi-desc" data-i18n="kpi.k4Desc">Своя комбинация клавиш — или полностью без вызова</p>
           </div>
         </div>
       </div>
@@ -483,7 +486,7 @@
             <p class="card-text" data-i18n="feat.b4Lead">Компактное окно аккуратно встаёт рядом с Word, Excel или браузером — всё читаемо, ничего не обрезается и не мешает.</p>
 
             <ul class="check-list">
-              <li><span class="dot brand"></span><span data-i18n-html="feat.b4p1"><strong>Горячая клавиша вызова окна:</strong> по умолчанию <code class="inline-code">Ctrl+Alt+K</code>, но назначается любая комбинация — включая F-клавиши; отключается Backspace. Окно мгновенно всплывает поверх Word, Excel или браузера.</span></li>
+              <li><span class="dot brand"></span><span data-i18n-html="feat.b4p1"><strong>Горячая клавиша вызова окна:</strong> назначьте любую комбинацию — включая F-клавиши; при необходимости вызов можно отключить. Окно мгновенно всплывает поверх Word, Excel или браузера.</span></li>
               <li><span class="dot brand"></span><span data-i18n-html="feat.b4p2"><strong>Полностью RU / EN, включая ответы поиска:</strong> в 1.2.4 статусы и сообщения движка локализованы; две темы переключаются в 1 клик.</span></li>
               <li><span class="dot brand"></span><span data-i18n-html="feat.b4p3"><strong>Отдельные базы для разных проектов:</strong> работа, клиенты и личные заметки не смешиваются.</span></li>
             </ul>
@@ -672,7 +675,7 @@
                 <span class="mini-step-num mono">3</span>
                 <div>
                   <strong data-i18n-html="offer.st3Title">Вызовите Radian своей клавишей</strong>
-                  <p data-i18n="offer.st3Text">По умолчанию Ctrl+Alt+K; в 1.2.4 подойдёт любая комбинация клавиш — назначьте её в окне Radian или отключите. Окно появится поверх любой программы, а точная строка — за ~15 мс.</p>
+                  <p data-i18n="offer.st3Text">Назначьте любую комбинацию клавиш в окне Radian или отключите вызов. Окно появится поверх любой программы, а точная строка — за ~15 мс.</p>
                 </div>
               </div>
             </div>
@@ -721,8 +724,8 @@
           </details>
 
           <details class="glass-card faq-item">
-            <summary data-i18n="faq.q7">Можно ли заменить Ctrl+Alt+K на другую клавишу?</summary>
-            <p data-i18n="faq.a7">Да. В Radian 1.2.4 вызов окна назначается любой комбинацией: по умолчанию Ctrl+Alt+K, но подходят и F-клавиши, Enter или другое сочетание. Откройте поле «Вызов окна» в интерфейсе, нажмите его и введите свою комбинацию; Backspace отключает хоткей. Radian всплывает поверх Word, Excel или браузера.</p>
+            <summary data-i18n="faq.q7">Можно ли назначить свою комбинацию клавиш?</summary>
+            <p data-i18n="faq.a7">Да. В Radian 1.2.4 вызов окна назначается любой комбинацией: подходят F-клавиши, Enter и другие сочетания. Откройте поле «Вызов окна» в интерфейсе, нажмите его и введите свою комбинацию; при необходимости вызов можно отключить. Radian всплывает поверх Word, Excel или браузера.</p>
           </details>
         </div>
       </div>
