@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Radian v1.2.1 — Commercial Website Controller
+   Radian v1.2.4 — Commercial Website Controller
    Configure your direct Setup.exe download link & Telegram URL below
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  // === SITE CONFIGURATION (exact installer shipped with Radian v1.2.1) ===
+  // === SITE CONFIGURATION (exact installer shipped with Radian v1.2.4) ===
   const SITE_CONFIG = {
-    downloadUrl: './downloads/Radian-1.2.1-Setup.exe',
+    downloadUrl: './downloads/Radian-1.2.4-Setup.exe',
     hasDirectFile: true, // 1-click download on Desktop, Telegram/copy-link kept for mobile
     telegramUrl: 'https://t.me/sillkiin'
   };
@@ -252,7 +252,7 @@
   if (dlDirectLink) {
     dlDirectLink.setAttribute('href', SITE_CONFIG.hasDirectFile ? SITE_CONFIG.downloadUrl : SITE_CONFIG.telegramUrl);
     if (SITE_CONFIG.hasDirectFile) {
-      dlDirectLink.setAttribute('download', 'Radian-1.2.1-Setup.exe');
+      dlDirectLink.setAttribute('download', 'Radian-1.2.4-Setup.exe');
       dlDirectLink.removeAttribute('target');
       dlDirectLink.removeAttribute('rel');
     } else {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Radian v1.2.1 — Commercial Website RU / EN Localization
+   Radian v1.2.4 — Commercial Website RU / EN Localization
    Supports ?lang=en / ?lang=ru query params and localStorage persistence
    ========================================================================== */
 
@@ -20,8 +20,8 @@
 
   const DICT = {
     ru: {
-      'meta.title': 'Radian v1.2.1 — Локальный ИИ-поисковик по вашим файлам на Windows',
-      'meta.description': 'Radian v1.2.1 для Windows (Setup.exe, ~20 МБ): 7 дней бесплатно на пробу, интерфейс RU / EN, мгновенный поиск по Word, Excel, PowerPoint, PDF и заметкам за ~15 мс с точной ссылкой на строку. 100% локально, без облака и подписок.',
+      'meta.title': 'Radian v1.2.4 — Локальный ИИ-поисковик по вашим файлам на Windows',
+      'meta.description': 'Radian v1.2.4 для Windows (Setup.exe, ~20 МБ): 7 дней бесплатно на пробу, интерфейс RU / EN, мгновенный поиск по Word, Excel, PowerPoint, PDF и заметкам за ~15 мс с точной ссылкой на строку. 100% локально, без облака и подписок.',
 
       'nav.how': 'Как работает',
       'nav.features': 'Возможности',
@@ -56,7 +56,7 @@
       'hero.cap3': 'Разбор с ИИ: ответ появляется в реальном времени с кликабельными ссылками [1] на строки документа',
       'hero.tab4': 'Приватность и бэкап',
       'hero.cap4': 'Вкладка «Обзор»: автоиндексация, резервная копия SQLite в 1 клик и автопропуск файлов с паролями',
-      'hero.imgAlt': 'Интерфейс Radian v1.2.1 на Windows',
+      'hero.imgAlt': 'Интерфейс Radian v1.2.4 на Windows',
 
       // KPI Strip
       'kpi.k1Title': 'форматов из коробки',
@@ -67,7 +67,7 @@
       'kpi.k3Title': 'проверок пройдено',
       'kpi.k3Desc': 'По внутренним тестам — с опорой на файл и контролем правок на диске',
       'kpi.k4Title': 'вызов из любого окна',
-      'kpi.k4Desc': 'Живёт в трее Windows и открывается поверх Word, Excel или браузера',
+      'kpi.k4Desc': 'По умолчанию Ctrl+Alt+K — назначьте любую комбинацию или отключите вызов',
 
       // Pain & Solution + Roles
       'pain.eyebrow': 'Зачем это нужно прямо сейчас',
@@ -150,7 +150,7 @@
       'feat.b2Title': 'Запоминает, что реально сработало',
       'feat.b2Lead': 'Удачные ответы и рабочие инструкции не тонут в чатах — они хранятся как обычные текстовые файлы прямо в вашей папке.',
       'feat.b2p1': '<strong>Оценка в один клик:</strong> «✓ Помогло», «✕ Не помогло» или «↗ Передано» — статистика копится автоматически.',
-      'feat.b2p2': '<strong>Контроль устаревания:</strong> если совет перестал помогать или устарел, карточка сама поднимется наверх.',
+      'feat.b2p2': '<strong>Контроль устаревания и возврат карточек:</strong> совет перестал помогать — карточка поднимется наверх; в 1.2.4 повторное подтверждение возвращает отозванную карточку в активное состояние.',
       'feat.b2p3': '<strong>Наглядные правки «было / стало»:</strong> перед сохранением видна точная разница — сломать карточку невозможно.',
       'feat.b2Tab1': 'Список решений',
       'feat.b2Cap1': 'Вкладка «Карточки»: статусы проверки, счётчики исходов и предупреждения об устаревших инструкциях',
@@ -175,8 +175,8 @@
       'feat.b4Badge': '4 · Компактный режим',
       'feat.b4Title': 'Держите Radian сбоку экрана рядом с работой',
       'feat.b4Lead': 'Компактное окно аккуратно встаёт рядом с Word, Excel или браузером — всё читаемо, ничего не обрезается и не мешает.',
-      'feat.b4p1': '<strong>Глобальный хоткей <code class="inline-code">Ctrl+Alt+K</code>:</strong> мгновенно всплывает из системного трея поверх любого окна.',
-      'feat.b4p2': '<strong>Интерфейс RU / EN и две темы:</strong> переключение языка и светлой/тёмной палитры в 1 клик.',
+      'feat.b4p1': '<strong>Горячая клавиша вызова окна:</strong> по умолчанию <code class="inline-code">Ctrl+Alt+K</code>, но назначается любая комбинация — включая F-клавиши; отключается Backspace. Окно мгновенно всплывает поверх Word, Excel или браузера.',
+      'feat.b4p2': '<strong>Полностью RU / EN, включая ответы поиска:</strong> в 1.2.4 статусы и сообщения движка локализованы; две темы переключаются в 1 клик.',
       'feat.b4p3': '<strong>Отдельные базы для разных проектов:</strong> работа, клиенты и личные заметки не смешиваются.',
       'feat.b4Alt': 'Компактное окно Radian в Windows',
       'feat.b4Cap': 'Компактный режим окна Windows: удобно держать сбоку экрана во время работы',
@@ -196,7 +196,7 @@
       'priv.c3Text': 'Файлы с паролями и токенами автоматически пропускаются, а API-ключи шифруются встроенной защитой Windows.',
       'priv.c4Badge': 'Надёжность',
       'priv.c4Title': 'Бэкап и откат в 1 клик',
-      'priv.c4Text': 'Сохраняйте целостную копию базы знаний на вкладке «Обзор» и восстанавливайте её в любой момент.',
+      'priv.c4Text': 'Сохраняйте целостную копию базы знаний на вкладке «Обзор» и восстанавливайте её в любой момент. В 1.2.4 контроль готовности WebView2 не даёт открыться пустому окну при запуске.',
       'priv.imgAlt': 'Вкладка Обзор: резервная копия и защита секретов',
       'priv.imgCap': 'Вкладка «Обзор»: автоиндексация, бэкап SQLite в 1 клик и автоматический пропуск файла с паролем',
 
@@ -207,7 +207,7 @@
       'cmp.mHermes': 'vs Hermes / агенты',
       'cmp.mWin': 'vs Поиск Windows',
       'cmp.th0': 'Критерий',
-      'cmp.th1': 'Radian v1.2.1',
+      'cmp.th1': 'Radian v1.2.4',
       'cmp.th2': 'Облачные ИИ<br>(ChatGPT, Notion AI)',
       'cmp.th3': 'Hermes и консольные<br>ИИ-агенты',
       'cmp.th4': 'Обычный поиск<br>Windows / папки',
@@ -241,7 +241,7 @@
       // Offer
       'offer.eyebrow': 'Простой старт без риска',
       'offer.h2': '7 дней бесплатно на пробу',
-      'offer.sub': 'Тестируйте все функции Radian v1.2.1 на своих реальных папках без ограничений. Понравится — переходите на бессрочную лицензию без облака и ежемесячных подписок.',
+      'offer.sub': 'Тестируйте все функции Radian v1.2.4 на своих реальных папках без ограничений. Понравится — переходите на бессрочную лицензию без облака и ежемесячных подписок.',
       'offer.p1': 'Полный функционал 7 дней бесплатно · без привязки карты',
       'offer.p2': 'Далее — бессрочная лицензия без обязательной абонентки',
       'offer.p3': 'Классический установщик Windows Setup.exe (~20 МБ), без Python',
@@ -253,8 +253,8 @@
       'offer.st1Text': 'Обычный установщик ~20 МБ для Windows 10 / 11 без сложных настроек.',
       'offer.st2Title': 'Выберите папку с файлами',
       'offer.st2Text': 'Word, Excel, PowerPoint, PDF или заметки — можно подключить несколько проектов.',
-      'offer.st3Title': 'Нажмите <code class="inline-code">Ctrl+Alt+K</code>',
-      'offer.st3Text': 'Вызывайте Radian поверх любой программы и получайте точную строку за ~15 мс.',
+      'offer.st3Title': 'Вызовите Radian своей клавишей',
+      'offer.st3Text': 'По умолчанию Ctrl+Alt+K; в 1.2.4 подойдёт любая комбинация клавиш — назначьте её в окне Radian или отключите. Окно появится поверх любой программы, а точная строка — за ~15 мс.',
 
       // FAQ
       'faq.eyebrow': 'Частые вопросы',
@@ -271,6 +271,8 @@
       'faq.a5': 'Поиск Windows ищет только по именам файлов и точным словам, выдавая шумный список без ответа. ChatGPT требует вручную загружать документы в чужое облако и может выдумывать факты. Radian объединяет мгновенный локальный поиск, точную цитату со строкой и память проверенных решений.',
       'faq.q6': 'Я открыл сайт с телефона в Threads — как удобнее попробовать на ПК?',
       'faq.a6': 'Нажмите «Telegram @sillkiin» (переписка и ссылка на установщик сохранятся в вашем Telegram на компьютере) или нажмите «Скачать» и скопируйте ссылку на сайт в 1 клик, чтобы открыть её позже на Windows.',
+      'faq.q7': 'Можно ли заменить Ctrl+Alt+K на другую клавишу?',
+      'faq.a7': 'Да. В Radian 1.2.4 вызов окна назначается любой комбинацией: по умолчанию Ctrl+Alt+K, но подходят и F-клавиши, Enter или другое сочетание. Откройте поле «Вызов окна» в интерфейсе, нажмите его и введите свою комбинацию; Backspace отключает хоткей. Radian всплывает поверх Word, Excel или браузера.',
 
       // Footer & Sticky & Download Modal
       'footer.tag': 'Локальный ИИ-поисковик для Windows 10 / 11',
@@ -286,11 +288,11 @@
       'sticky.tg': 'Telegram',
       'sticky.dl': 'Setup.exe',
 
-      'dlModal.title': 'Radian v1.2.1 для Windows',
+      'dlModal.title': 'Radian v1.2.4 для Windows',
       'dlModal.meta': 'Setup.exe · ~20 МБ · Windows · 7 дней бесплатно',
       'dlModal.descDesktop': 'Нажмите кнопку ниже, чтобы скачать классический установщик, или напишите в Telegram @sillkiin — помогу с запуском и отвечу на вопросы.',
       'dlModal.descMobile': 'Radian работает на Windows 10 / 11. Удобнее всего написать в Telegram @sillkiin или скопировать ссылку, чтобы открыть её позже на компьютере.',
-      'dlModal.btnDirect': 'Скачать Radian-1.2.1-Setup.exe',
+      'dlModal.btnDirect': 'Скачать Radian-1.2.4-Setup.exe',
       'dlModal.btnTg': 'Получить в Telegram @sillkiin',
       'dlModal.btnCopy': 'Скопировать ссылку для ПК',
       'dlModal.copied': '✓ Ссылка скопирована — откройте её на Windows ПК',
@@ -298,8 +300,8 @@
     },
 
     en: {
-      'meta.title': 'Radian v1.2.1 — Private Local AI Search for Your Windows PC',
-      'meta.description': 'Radian v1.2.1 for Windows (Setup.exe, ~20 MB): 7-day free trial, RU / EN UI, instant ~15 ms search across Word, Excel, PowerPoint, PDF, and notes with exact line citations. 100% local, zero cloud.',
+      'meta.title': 'Radian v1.2.4 — Private Local AI Search for Your Windows PC',
+      'meta.description': 'Radian v1.2.4 for Windows (Setup.exe, ~20 MB): 7-day free trial, RU / EN UI, instant ~15 ms search across Word, Excel, PowerPoint, PDF, and notes with exact line citations. 100% local, zero cloud.',
 
       'nav.how': 'How It Works',
       'nav.features': 'Features',
@@ -334,7 +336,7 @@
       'hero.cap3': 'AI Breakdown: real-time response with clickable [1] line citations strictly grounded in your files',
       'hero.tab4': 'Privacy & Backup',
       'hero.cap4': 'Overview tab: background indexing, 1-click SQLite backup, and automatic password-file skipping',
-      'hero.imgAlt': 'Radian v1.2.1 Windows interface',
+      'hero.imgAlt': 'Radian v1.2.4 Windows interface',
 
       // KPI Strip
       'kpi.k1Title': 'formats out of the box',
@@ -345,7 +347,7 @@
       'kpi.k3Title': 'verification checks passed',
       'kpi.k3Desc': 'In internal test scenarios — file-grounded with live edit checks on disk',
       'kpi.k4Title': 'global hotkey anywhere',
-      'kpi.k4Desc': 'Lives in your Windows tray and opens over Word, Excel, or browser',
+      'kpi.k4Desc': 'Default Ctrl+Alt+K — remap to any combination or disable the shortcut',
 
       // Pain & Solution + Roles
       'pain.eyebrow': 'Why It Matters Today',
@@ -428,7 +430,7 @@
       'feat.b2Title': 'Remembers what actually solved the problem',
       'feat.b2Lead': 'Proven answers stop getting buried in chats — they live as readable plain-text files right inside your own folder.',
       'feat.b2p1': '<strong>One-click outcome tracking:</strong> mark “✓ Helped”, “✕ Didn’t help”, or “↗ Escalated” to track reliability.',
-      'feat.b2p2': '<strong>Smart staleness alerts:</strong> outdated or failing advice automatically surfaces to the top for review.',
+      'feat.b2p2': '<strong>Staleness alerts & card revival:</strong> failing advice surfaces for review; in v1.2.4 re-confirming a revoked card restores it to the active verified state.',
       'feat.b2p3': '<strong>Visual before/after diffs:</strong> review exact changes before saving so you never break a card by accident.',
       'feat.b2Tab1': 'Solution Cards',
       'feat.b2Cap1': 'Cards tab: verification badges, outcome counters, and staleness warnings',
@@ -453,8 +455,8 @@
       'feat.b4Badge': '4 · Compact Mode',
       'feat.b4Title': 'Dock Radian neatly beside your work',
       'feat.b4Lead': 'The compact window sits cleanly beside Word, Excel, or your browser — crisp layout with nothing clipped or distracting.',
-      'feat.b4p1': '<strong>Global <code class="inline-code">Ctrl+Alt+K</code> hotkey:</strong> pops up instantly from the Windows tray over any app.',
-      'feat.b4p2': '<strong>RU / EN UI & dual themes:</strong> switch language and light/dark mode in one click.',
+      'feat.b4p1': '<strong>Custom global hotkey:</strong> defaults to <code class="inline-code">Ctrl+Alt+K</code>, but any combination works — function keys included; Backspace disables it. The window pops up over Word, Excel, or your browser instantly.',
+      'feat.b4p2': '<strong>Fully RU / EN, including search replies:</strong> v1.2.4 localizes backend statuses and hints; two themes switch in one click.',
       'feat.b4p3': '<strong>Isolated project workspaces:</strong> keep client folders, work SOPs, and personal notes cleanly separated.',
       'feat.b4Alt': 'Compact Radian window on Windows',
       'feat.b4Cap': 'Compact Windows sidebar mode: stays neatly docked beside your work',
@@ -474,7 +476,7 @@
       'priv.c3Text': 'Files containing passwords or tokens are skipped automatically, and API keys are encrypted via Windows DPAPI.',
       'priv.c4Badge': 'Reliability',
       'priv.c4Title': '1-click backup & restore',
-      'priv.c4Text': 'Save a verified snapshot of your knowledge base from the Overview tab and restore it anytime.',
+      'priv.c4Text': 'Save a verified snapshot of your knowledge base from the Overview tab and restore it anytime. In v1.2.4 a WebView2 readiness watchdog prevents a blank window on startup.',
       'priv.imgAlt': 'Overview tab: backup, restore, and secret filtering',
       'priv.imgCap': 'Overview tab: background indexing, 1-click SQLite backup, and automatic password-file skipping',
 
@@ -485,7 +487,7 @@
       'cmp.mHermes': 'vs Hermes / Agents',
       'cmp.mWin': 'vs Windows Search',
       'cmp.th0': 'Criterion',
-      'cmp.th1': 'Radian v1.2.1',
+      'cmp.th1': 'Radian v1.2.4',
       'cmp.th2': 'Cloud AI & Wikis<br>(ChatGPT, Notion AI)',
       'cmp.th3': 'Hermes & CLI<br>AI Agents',
       'cmp.th4': 'Built-in Windows<br>Search / Folders',
@@ -519,7 +521,7 @@
       // Offer
       'offer.eyebrow': 'Risk-Free Start',
       'offer.h2': '7 days free to try on your own files',
-      'offer.sub': 'Test every feature of Radian v1.2.1 on your real Windows folders with zero limits. Love it? Move to a lifetime license with no cloud fees or recurring subscriptions.',
+      'offer.sub': 'Test every feature of Radian v1.2.4 on your real Windows folders with zero limits. Love it? Move to a lifetime license with no cloud fees or recurring subscriptions.',
       'offer.p1': 'Full functionality free for 7 days · no credit card required',
       'offer.p2': 'Followed by a lifetime license — no mandatory subscriptions',
       'offer.p3': 'Classic Windows installer Setup.exe (~20 MB), zero Python',
@@ -531,8 +533,8 @@
       'offer.st1Text': 'Standard ~20 MB installer for Windows 10 / 11 with zero complex setup.',
       'offer.st2Title': 'Pick your folder',
       'offer.st2Text': 'Word, Excel, PowerPoint, PDF, or notes — add as many projects as you like.',
-      'offer.st3Title': 'Press <code class="inline-code">Ctrl+Alt+K</code>',
-      'offer.st3Text': 'Summon Radian over any app and get the exact source line in ~15 ms.',
+      'offer.st3Title': 'Summon Radian with your own hotkey',
+      'offer.st3Text': 'The default is Ctrl+Alt+K; in v1.2.4 any combination works — set it in Radian or disable it. The window appears over any app with the exact source line in ~15 ms.',
 
       // FAQ
       'faq.eyebrow': 'FAQ',
@@ -549,6 +551,8 @@
       'faq.a5': 'Windows Search only matches filenames and exact words, returning a noisy file list. ChatGPT requires uploading private files to a cloud and can hallucinate details. Radian gives you instant local search, exact line citations, and a living memory of verified fixes.',
       'faq.q6': 'I opened this link from Threads on my phone — how should I try it on PC?',
       'faq.a6': 'Tap “Telegram @sillkiin” (your chat and installer link sync automatically to Telegram Desktop) or tap “Download” and copy this link in 1 tap to open later on Windows.',
+      'faq.q7': 'Can I replace Ctrl+Alt+K with another key?',
+      'faq.a7': 'Yes. In Radian 1.2.4 the global call hotkey accepts any combination — Ctrl+Alt+K is only the default; function keys, Enter, and other combos work too. Open the “Global call” field in the app, press it and type your combination, or disable the shortcut with Backspace. Radian then appears over Word, Excel, or your browser.',
 
       // Footer & Sticky & Download Modal
       'footer.tag': 'Private Local AI Search for Windows 10 / 11',
@@ -564,11 +568,11 @@
       'sticky.tg': 'Telegram',
       'sticky.dl': 'Setup.exe',
 
-      'dlModal.title': 'Radian v1.2.1 for Windows',
+      'dlModal.title': 'Radian v1.2.4 for Windows',
       'dlModal.meta': 'Setup.exe · ~20 MB · Windows · 7-day free trial',
       'dlModal.descDesktop': 'Click below to download the classic Windows installer, or message @sillkiin on Telegram for direct setup help and questions.',
       'dlModal.descMobile': 'Radian runs on Windows 10 / 11. Message @sillkiin on Telegram or copy this link to open it easily on your Windows PC.',
-      'dlModal.btnDirect': 'Download Radian-1.2.1-Setup.exe',
+      'dlModal.btnDirect': 'Download Radian-1.2.4-Setup.exe',
       'dlModal.btnTg': 'Get via Telegram @sillkiin',
       'dlModal.btnCopy': 'Copy link for Windows PC',
       'dlModal.copied': '✓ Link copied — open it on your Windows PC',
