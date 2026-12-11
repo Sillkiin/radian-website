@@ -1748,6 +1748,106 @@ body.is-mobile-device .hero-cta-row {
   max-width: 720px;
 }
 
+/* --- Platform OS Switcher (Windows / macOS) --- */
+.os-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-bg, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  margin: 0 auto 18px;
+}
+
+.offer-os-switcher {
+  margin: 0 0 18px;
+}
+
+.os-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.os-tab:hover {
+  color: var(--text-primary);
+}
+
+.os-tab:focus-visible {
+  outline: 2px solid var(--brand, #6ea8fe);
+  outline-offset: 2px;
+}
+
+.os-tab[aria-selected="true"] {
+  color: var(--text-primary);
+  background: var(--surface-elevated, rgba(110, 168, 254, 0.16));
+  border-color: var(--brand, rgba(110, 168, 254, 0.55));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+
+.os-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 18px 2px;
+  border-block-end: 2px solid var(--brand, #6ea8fe);
+  border-radius: 2px;
+}
+
+.os-tab-sub {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.dl-license-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--text-secondary, var(--text-muted));
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+}
+
+.offer-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@media (max-width: 680px) {
+  .os-switcher {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .os-tab {
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+  .os-tab-sub {
+    display: none;
+  }
+}
+
 .dl-modal-card {
   position: relative;
   width: 100%;

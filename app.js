@@ -6,9 +6,18 @@
 (() => {
   'use strict';
 
-  // === SITE CONFIGURATION (exact installer shipped with Radian v1.2.4) ===
+  // === SITE CONFIGURATION (exact installers shipped with Radian v1.2.4) ===
   const SITE_CONFIG = {
-    downloadUrl: './downloads/Radian-1.2.4-Setup.exe',
+    platforms: {
+      win: {
+        url: './downloads/Radian-1.2.4-Setup.exe',
+        filename: 'Radian-1.2.4-Setup.exe'
+      },
+      mac: {
+        url: './downloads/Radian-1.2.4-macOS.dmg',
+        filename: 'Radian-1.2.4-macOS.dmg'
+      }
+    },
     hasDirectFile: true, // 1-click download on Desktop, Telegram/copy-link kept for mobile
     telegramUrl: 'https://t.me/sillkiin'
   };
@@ -16,10 +25,75 @@
   const i18n = window.RADIAN_I18N;
   const t = (key) => (i18n ? i18n.t(key) : key);
 
-  // --- Detect Mobile / Threads In-App Context ---
+  // --- Detect Mobile / Threads In-App Context & Desktop OS ---
   const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Threads|Instagram/i.test(navigator.userAgent);
+  const isMacDesktopUA = !isMobileUA && /Mac|Macintosh/i.test(navigator.platform || navigator.userAgent || '');
+  let activeOS = isMacDesktopUA ? 'mac' : 'win';
   const isMobileScreen = () => window.matchMedia('(max-width: 680px)').matches;
   const isMobileContext = () => isMobileUA || isMobileScreen();
+
+  function syncPlatformUI() {
+    const isMac = activeOS === 'mac';
+    document.querySelectorAll('[data-os-tab]').forEach((tab) => {
+      const selected = tab.dataset.osTab === activeOS;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('tabindex', selected ? '0' : '-1');
+    });
+
+    const heroDlLabel = document.getElementById('hero-dl-label');
+    if (heroDlLabel) {
+      heroDlLabel.textContent = t(isMac ? 'hero.ctaDownloadMac' : 'hero.ctaDownloadWin');
+    }
+
+    const offerWinBtn = document.getElementById('offer-dl-win');
+    const offerMacBtn = document.getElementById('offer-dl-mac');
+    if (offerWinBtn && offerMacBtn) {
+      offerWinBtn.classList.toggle('btn-primary', !isMac);
+      offerWinBtn.classList.toggle('btn-secondary', isMac);
+      offerMacBtn.classList.toggle('btn-primary', isMac);
+      offerMacBtn.classList.toggle('btn-secondary', !isMac);
+    }
+
+    const st1Title = document.getElementById('offer-st1-title');
+    const st1Text = document.getElementById('offer-st1-text');
+    if (st1Title) st1Title.textContent = t(isMac ? 'offer.st1TitleMac' : 'offer.st1TitleWin');
+    if (st1Text) st1Text.textContent = t(isMac ? 'offer.st1TextMac' : 'offer.st1TextWin');
+
+    const modalWin = document.getElementById('dl-direct-win');
+    const modalMac = document.getElementById('dl-direct-mac');
+    if (modalWin && modalMac) {
+      modalWin.classList.toggle('btn-primary', !isMac);
+      modalWin.classList.toggle('btn-secondary', isMac);
+      modalMac.classList.toggle('btn-primary', isMac);
+      modalMac.classList.toggle('btn-secondary', !isMac);
+    }
+  }
+
+  function setActiveOS(osKey) {
+    activeOS = osKey === 'mac' ? 'mac' : 'win';
+    syncPlatformUI();
+    syncDeviceCTA();
+  }
+
+  // Accessible OS tablists with roving keyboard navigation
+  document.querySelectorAll('[data-os-switcher]').forEach((group) => {
+    const tabs = Array.from(group.querySelectorAll('[data-os-tab]'));
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => setActiveOS(tab.dataset.osTab));
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          tabs[nextIdx].focus();
+          setActiveOS(tabs[nextIdx].dataset.osTab);
+        }
+      });
+    });
+  });
 
   function syncDeviceCTA() {
     const mobile = isMobileContext();
@@ -27,7 +101,7 @@
 
     const heroSubnote = document.getElementById('hero-subnote');
     if (heroSubnote) {
-      heroSubnote.textContent = t(mobile ? 'hero.subnoteMobile' : 'hero.subnoteDesktop');
+      heroSubnote.textContent = t(mobile ? 'hero.subnoteMobile' : (activeOS === 'mac' ? 'hero.subnoteMac' : 'hero.subnoteWin'));
     }
 
     const dlDesc = document.getElementById('dl-modal-desc');
@@ -242,32 +316,32 @@
     });
   });
 
-  // --- Download / Setup.exe Helper Modal ---
+  // --- Download Helper Modal (Windows & macOS) ---
   const dlModal = document.getElementById('download-modal');
   const dlModalClose = document.getElementById('dl-modal-close');
-  const dlDirectLink = document.getElementById('dl-direct-link');
+  const dlDirectWin = document.getElementById('dl-direct-win');
+  const dlDirectMac = document.getElementById('dl-direct-mac');
   const btnCopyLink = document.getElementById('btn-copy-link');
   const dlCopyStatus = document.getElementById('dl-copy-status');
 
-  if (dlDirectLink) {
-    dlDirectLink.setAttribute('href', SITE_CONFIG.hasDirectFile ? SITE_CONFIG.downloadUrl : SITE_CONFIG.telegramUrl);
-    if (SITE_CONFIG.hasDirectFile) {
-      dlDirectLink.setAttribute('download', 'Radian-1.2.4-Setup.exe');
-      dlDirectLink.removeAttribute('target');
-      dlDirectLink.removeAttribute('rel');
-    } else {
-      dlDirectLink.removeAttribute('download');
-      dlDirectLink.setAttribute('target', '_blank');
-      dlDirectLink.setAttribute('rel', 'noopener noreferrer');
-    }
+  if (dlDirectWin) {
+    dlDirectWin.setAttribute('href', SITE_CONFIG.platforms.win.url);
+    dlDirectWin.setAttribute('download', SITE_CONFIG.platforms.win.filename);
+  }
+  if (dlDirectMac) {
+    dlDirectMac.setAttribute('href', SITE_CONFIG.platforms.mac.url);
+    dlDirectMac.setAttribute('download', SITE_CONFIG.platforms.mac.filename);
   }
 
-  function openDownloadModal() {
-    if (SITE_CONFIG.hasDirectFile && !isMobileContext()) {
-      window.location.href = SITE_CONFIG.downloadUrl;
+  function openDownloadModal(osOverride = null) {
+    const targetOs = osOverride === 'mac' || osOverride === 'win' ? osOverride : activeOS;
+    if (SITE_CONFIG.hasDirectFile && !isMobileContext() && osOverride !== 'modal') {
+      const fileCfg = SITE_CONFIG.platforms[targetOs] || SITE_CONFIG.platforms.win;
+      window.location.href = fileCfg.url;
       return;
     }
     if (dlCopyStatus) dlCopyStatus.textContent = '';
+    syncPlatformUI();
     dlModal.classList.add('open');
     dlModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -280,7 +354,14 @@
   }
 
   document.querySelectorAll('.js-download-trigger').forEach((btn) => {
-    btn.addEventListener('click', openDownloadModal);
+    btn.addEventListener('click', () => {
+      const explicitOs = btn.dataset.os || null;
+      if (explicitOs === 'win' || explicitOs === 'mac') {
+        activeOS = explicitOs;
+        syncPlatformUI();
+      }
+      openDownloadModal(explicitOs);
+    });
   });
 
   dlModalClose?.addEventListener('click', closeDownloadModal);
@@ -594,6 +675,7 @@
     const lang = e?.detail?.lang || 'ru';
     selectFlowStep(activeFlowKey, { animate: false });
     updateFlowTourButton();
+    syncPlatformUI();
     syncDeviceCTA();
     if (lightbox?.classList.contains('open') && lightboxSourceFrame) {
       const img = lightboxSourceFrame.querySelector('img[src*="assets/screenshots/"]');
@@ -610,5 +692,6 @@
     i18n.applyLang(i18n.getInitialLang(), { persist: false });
   }
   selectFlowStep('query');
+  syncPlatformUI();
   syncDeviceCTA();
 })();
