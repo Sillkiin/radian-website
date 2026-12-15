@@ -43,10 +43,9 @@
       'hero.h1': 'Думайте свободно.<br><span class="text-gradient">Radian помнит всё.</span>',
       'hero.lead': 'Быстрый локальный поисковик по папкам на Windows и Mac: за ~15 мс находит точную строку в Word, Excel, PowerPoint, PDF и заметках, сохраняет проверенные решения и работает с любой нейросетью — без загрузки файлов в облако.',
       'hero.ctaTelegram': 'Запросить доступ в Telegram',
-      'hero.ctaGithub': 'Структура сайта на GitHub',
       'hero.subnoteWin': 'Прямое скачивание временно закрыто · Windows 10 / 11 · доступ по запросу в Telegram @sillkiin',
       'hero.subnoteMac': 'Прямое скачивание временно закрыто · macOS 12+ (Apple Silicon) · доступ по запросу в Telegram @sillkiin',
-      'hero.subnoteMobile': 'Прямое скачивание временно закрыто · напишите @sillkiin в Telegram или откройте структуру сайта на GitHub',
+      'hero.subnoteMobile': 'Прямое скачивание временно закрыто · напишите @sillkiin в Telegram, чтобы получить доступ',
       'hero.chipLeft': 'Регламент.docx · строка 2',
       'hero.chipRight': '0 ₽ облако · 9 форматов',
       'hero.tab1': 'Карточки решений',
@@ -249,7 +248,6 @@
       'offer.p3': 'Установщики Windows Setup.exe (~20 МБ) и macOS .dmg (~26 МБ, Apple Silicon)',
       'offer.p4': 'Интерфейс RU / EN, 2 темы, защита ключей DPAPI / Keychain и помощь в Telegram',
       'offer.ctaTelegram': 'Запросить доступ · @sillkiin',
-      'offer.ctaGithub': 'Структура сайта на GitHub',
       'offer.stepsTitle': 'Старт за 1 минуту',
       'offer.st1Title': 'Установите Setup.exe',
       'offer.st1Text': 'Обычный установщик ~20 МБ для Windows 10 / 11 без сложных настроек.',
@@ -283,7 +281,6 @@
       // Footer & Sticky & Download Modal
       'footer.tag': 'Локальный ИИ-поисковик для Windows и macOS',
       'footer.legal': 'Правовая информация и 152-ФЗ',
-      'footer.github': 'GitHub (структура сайта)',
       'footer.copy': '© 2026 Radian · Не является публичной офертой (ст. 437 ГК РФ)',
       'legal.title': 'Правовая информация и конфиденциальность',
       'legal.p1': '<strong>1. Персональные данные (152-ФЗ):</strong> данный сайт носит исключительно информационный характер и не собирает, не хранит и не передаёт персональные данные посетителей. На сайте отсутствуют формы ввода, регистрация, платёжные шлюзы и рекламные трекеры. Локальное хранилище браузера (<code class="inline-code">localStorage</code>) используется только на вашем устройстве для запоминания темы и языка интерфейса.',
@@ -292,8 +289,7 @@
       'legal.p4': '<strong>4. Товарные знаки:</strong> Windows, macOS, Apple, Word, Excel, PowerPoint, PDF, Telegram, ChatGPT, Notion и иные упомянутые названия принадлежат их законным правообладателям и используются исключительно для обозначения совместимости и сравнительного описания.',
       'sticky.title': 'Скачивание на паузе',
       'sticky.sub': 'Доступ через @sillkiin',
-      'sticky.tg': 'Telegram',
-      'sticky.gh': 'GitHub'
+      'sticky.tg': 'Telegram'
     },
 
     en: {
@@ -320,10 +316,9 @@
       'hero.h1': 'Think freely.<br><span class="text-gradient">Radian remembers everything.</span>',
       'hero.lead': 'Fast local search across your Windows and Mac folders: finds the exact line in Word, Excel, PowerPoint, PDF, and notes in ~15 ms, saves proven solutions, and works with any AI — without uploading files to the cloud.',
       'hero.ctaTelegram': 'Request Access on Telegram',
-      'hero.ctaGithub': 'View Site Structure on GitHub',
       'hero.subnoteWin': 'Direct downloads are temporarily paused · Windows 10 / 11 · request access via Telegram @sillkiin',
       'hero.subnoteMac': 'Direct downloads are temporarily paused · macOS 12+ (Apple Silicon) · request access via Telegram @sillkiin',
-      'hero.subnoteMobile': 'Direct downloads are temporarily paused · message @sillkiin on Telegram or view the site structure on GitHub',
+      'hero.subnoteMobile': 'Direct downloads are temporarily paused · message @sillkiin on Telegram to request access',
       'hero.chipLeft': 'Playbook.docx · line 2',
       'hero.chipRight': '$0 cloud · 9 formats',
       'hero.tab1': 'Solution Cards',
@@ -526,7 +521,6 @@
       'offer.p3': 'Windows Setup.exe (~20 MB) and macOS .dmg (~26 MB, Apple Silicon) — zero Python',
       'offer.p4': 'RU / EN interface, light & dark themes, DPAPI / Keychain protection & Telegram help',
       'offer.ctaTelegram': 'Request Access · @sillkiin',
-      'offer.ctaGithub': 'View Site Structure on GitHub',
       'offer.stepsTitle': 'Ready in 1 Minute',
       'offer.st1Title': 'Run Setup.exe',
       'offer.st1Text': 'Standard ~20 MB installer for Windows 10 / 11 with zero complex setup.',
@@ -560,7 +554,6 @@
       // Footer & Sticky & Download Modal
       'footer.tag': 'Private Local AI Search for Windows & macOS',
       'footer.legal': 'Legal & Privacy Notice',
-      'footer.github': 'GitHub (Site Structure)',
       'footer.copy': '© 2026 Radian · Informational website, not a public offer',
       'legal.title': 'Legal Notice & Privacy',
       'legal.p1': '<strong>1. Personal Data:</strong> This website is purely informational and does not collect, store, or transmit personal data. There are no input forms, accounts, payment gateways, or ad trackers. Browser <code class="inline-code">localStorage</code> is used solely on your device to remember your chosen theme and language.',
@@ -569,8 +562,7 @@
       'legal.p4': '<strong>4. Trademarks:</strong> Windows, macOS, Apple, Word, Excel, PowerPoint, PDF, Telegram, ChatGPT, Notion, and other mentioned names belong to their respective owners.',
       'sticky.title': 'Downloads paused',
       'sticky.sub': 'Access via @sillkiin',
-      'sticky.tg': 'Telegram',
-      'sticky.gh': 'GitHub'
+      'sticky.tg': 'Telegram'
     }
   };
 
