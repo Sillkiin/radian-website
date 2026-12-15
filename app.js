@@ -6,19 +6,10 @@
 (() => {
   'use strict';
 
-  // === SITE CONFIGURATION (exact installers shipped with Radian v1.2.4) ===
+  // === SITE CONFIGURATION (direct downloads temporarily paused) ===
   const SITE_CONFIG = {
-    platforms: {
-      win: {
-        url: './downloads/Radian-1.2.4-Setup.exe',
-        filename: 'Radian-1.2.4-Setup.exe'
-      },
-      mac: {
-        url: './downloads/Radian-1.2.4-macOS.dmg',
-        filename: 'Radian-1.2.4-macOS.dmg'
-      }
-    },
-    hasDirectFile: true, // 1-click download on Desktop, Telegram/copy-link kept for mobile
+    downloadsEnabled: false,
+    githubUrl: 'https://github.com/Sillkiin/radian-website',
     telegramUrl: 'https://t.me/sillkiin'
   };
 
@@ -40,33 +31,10 @@
       tab.setAttribute('tabindex', selected ? '0' : '-1');
     });
 
-    const heroDlLabel = document.getElementById('hero-dl-label');
-    if (heroDlLabel) {
-      heroDlLabel.textContent = t(isMac ? 'hero.ctaDownloadMac' : 'hero.ctaDownloadWin');
-    }
-
-    const offerWinBtn = document.getElementById('offer-dl-win');
-    const offerMacBtn = document.getElementById('offer-dl-mac');
-    if (offerWinBtn && offerMacBtn) {
-      offerWinBtn.classList.toggle('btn-primary', !isMac);
-      offerWinBtn.classList.toggle('btn-secondary', isMac);
-      offerMacBtn.classList.toggle('btn-primary', isMac);
-      offerMacBtn.classList.toggle('btn-secondary', !isMac);
-    }
-
     const st1Title = document.getElementById('offer-st1-title');
     const st1Text = document.getElementById('offer-st1-text');
     if (st1Title) st1Title.textContent = t(isMac ? 'offer.st1TitleMac' : 'offer.st1TitleWin');
     if (st1Text) st1Text.textContent = t(isMac ? 'offer.st1TextMac' : 'offer.st1TextWin');
-
-    const modalWin = document.getElementById('dl-direct-win');
-    const modalMac = document.getElementById('dl-direct-mac');
-    if (modalWin && modalMac) {
-      modalWin.classList.toggle('btn-primary', !isMac);
-      modalWin.classList.toggle('btn-secondary', isMac);
-      modalMac.classList.toggle('btn-primary', isMac);
-      modalMac.classList.toggle('btn-secondary', !isMac);
-    }
   }
 
   function setActiveOS(osKey) {
@@ -102,24 +70,6 @@
     const heroSubnote = document.getElementById('hero-subnote');
     if (heroSubnote) {
       heroSubnote.textContent = t(mobile ? 'hero.subnoteMobile' : (activeOS === 'mac' ? 'hero.subnoteMac' : 'hero.subnoteWin'));
-    }
-
-    const dlDesc = document.getElementById('dl-modal-desc');
-    if (dlDesc) {
-      dlDesc.textContent = t(mobile ? 'dlModal.descMobile' : 'dlModal.descDesktop');
-    }
-
-    // Highlight Telegram as primary luminous button on mobile, Download on desktop
-    const heroRow = document.getElementById('hero-cta-row');
-    if (heroRow) {
-      const dlBtn = heroRow.querySelector('[data-cta="download"]');
-      const tgBtn = heroRow.querySelector('[data-cta="telegram"]');
-      if (dlBtn && tgBtn) {
-        dlBtn.classList.toggle('btn-primary', !mobile);
-        dlBtn.classList.toggle('btn-secondary', mobile);
-        tgBtn.classList.toggle('btn-primary', mobile);
-        tgBtn.classList.toggle('btn-secondary', !mobile);
-      }
     }
   }
 
@@ -316,68 +266,6 @@
     });
   });
 
-  // --- Download Helper Modal (Windows & macOS) ---
-  const dlModal = document.getElementById('download-modal');
-  const dlModalClose = document.getElementById('dl-modal-close');
-  const dlDirectWin = document.getElementById('dl-direct-win');
-  const dlDirectMac = document.getElementById('dl-direct-mac');
-  const btnCopyLink = document.getElementById('btn-copy-link');
-  const dlCopyStatus = document.getElementById('dl-copy-status');
-
-  if (dlDirectWin) {
-    dlDirectWin.setAttribute('href', SITE_CONFIG.platforms.win.url);
-    dlDirectWin.setAttribute('download', SITE_CONFIG.platforms.win.filename);
-  }
-  if (dlDirectMac) {
-    dlDirectMac.setAttribute('href', SITE_CONFIG.platforms.mac.url);
-    dlDirectMac.setAttribute('download', SITE_CONFIG.platforms.mac.filename);
-  }
-
-  function openDownloadModal(osOverride = null) {
-    const targetOs = osOverride === 'mac' || osOverride === 'win' ? osOverride : activeOS;
-    if (SITE_CONFIG.hasDirectFile && !isMobileContext() && osOverride !== 'modal') {
-      const fileCfg = SITE_CONFIG.platforms[targetOs] || SITE_CONFIG.platforms.win;
-      window.location.href = fileCfg.url;
-      return;
-    }
-    if (dlCopyStatus) dlCopyStatus.textContent = '';
-    syncPlatformUI();
-    dlModal.classList.add('open');
-    dlModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeDownloadModal() {
-    dlModal.classList.remove('open');
-    dlModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('.js-download-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const explicitOs = btn.dataset.os || null;
-      if (explicitOs === 'win' || explicitOs === 'mac') {
-        activeOS = explicitOs;
-        syncPlatformUI();
-      }
-      openDownloadModal(explicitOs);
-    });
-  });
-
-  dlModalClose?.addEventListener('click', closeDownloadModal);
-  dlModal?.addEventListener('click', (e) => {
-    if (e.target === dlModal) closeDownloadModal();
-  });
-
-  btnCopyLink?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      if (dlCopyStatus) dlCopyStatus.textContent = t('dlModal.copied');
-    } catch (_) {
-      if (dlCopyStatus) dlCopyStatus.textContent = t('dlModal.copyFail');
-    }
-  });
-
   // --- Legal & Privacy Modal ---
   const legalModal = document.getElementById('legal-modal');
   const legalOpen = document.getElementById('btn-legal-open');
@@ -406,7 +294,6 @@
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (lightbox?.classList.contains('open')) closeLightbox();
-      if (dlModal?.classList.contains('open')) closeDownloadModal();
       if (legalModal?.classList.contains('open')) closeLegalModal();
     }
   });
